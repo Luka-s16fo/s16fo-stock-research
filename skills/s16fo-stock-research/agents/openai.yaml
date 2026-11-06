@@ -1,0 +1,4 @@
+interface:
+  display_name: "S16FO Stock Research"
+  short_description: "Company research with evidence and report images"
+  default_prompt: "Use $s16fo-stock-research to research a listed company and deliver an evidence-backed report with a financial-summary image."

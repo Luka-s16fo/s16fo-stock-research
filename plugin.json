@@ -1,0 +1,18 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "s16fo-stock-research",
+  "version": "1.0.0",
+  "description": "S16FO company research with editable role prompts, evidence reviews and financial-summary images.",
+  "repository": "https://github.com/AiR0z/s16fo-stock-research",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "S16FO Stock Research",
+        "shortDescription": "Company research with evidence and report images",
+        "defaultPrompt": [
+          "Research a listed company using the S16FO workflow. Show actual progress and deliver a report with a financial-summary image."
+        ]
+      }
+    }
+  }
+}
