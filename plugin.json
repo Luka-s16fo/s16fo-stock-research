@@ -9,6 +9,13 @@
       "interface": {
         "displayName": "S16FO Stock Research",
         "shortDescription": "Company research with evidence and report images",
+        "capabilities": [
+          "Company research",
+          "Evidence review",
+          "Financial-summary images"
+        ],
+        "logo": "./assets/icon.svg",
+        "composerIcon": "./assets/icon.svg",
         "defaultPrompt": [
           "Research a listed company using the S16FO workflow. Show actual progress and deliver a report with a financial-summary image."
         ]

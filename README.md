@@ -31,7 +31,7 @@ For the **New plugin** file-upload dialog, build a single-plugin ZIP:
 python scripts/build_chatgpt_archive.py dist/s16fo-stock-research-chatgpt.zip
 ```
 
-Choose that ZIP, then **Add plugin**. It contains one top-level plugin folder, a generated `.codex-plugin/plugin.json` compatibility manifest, and the skill resources. The builder checks ZIP integrity, a single manifest, exact resource bytes, and links after extraction. It does not prove acceptance by the live ChatGPT importer; verify that the plugin appears after upload.
+Choose that ZIP, then **Add plugin**. It contains one top-level plugin folder, a generated `.codex-plugin/plugin.json` compatibility manifest, an icon, and the skill resources. The builder checks required listing fields (including `interface.capabilities`, `logo` and `composerIcon`), field types and length limits, the packaged square SVG, ZIP integrity, a single manifest, exact resource bytes, and links after extraction. It does not prove acceptance by the live ChatGPT importer; verify that the plugin appears after upload.
 
 Do not upload a ZIP of this whole repository (which also contains marketplace and development files) or a standalone `s16fo-stock-research/SKILL.md` skill ZIP to this plugin dialog.
 
