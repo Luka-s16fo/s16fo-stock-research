@@ -5,10 +5,11 @@
   "sha256": {
     ".agents/plugins/marketplace.json": "55410aea2d68a72b07374cd8dffbfa9ecf534bc6f85a8d3cfa4263bfbe44b6ff",
     ".gitattributes": "8d75fbed0329d55480242ea79c61cbdd3da312c700298bfba9572b81ec325cc6",
-    ".github/workflows/validate.yml": "ba395d5cd84c92ff637a20a7daa223bdf5c59c4f10c4b2a1754341792636118b",
+    ".github/workflows/validate.yml": "13348a2677e553176d788fdccf4b30012be4719309a34d57d82d9d57f605d1fa",
     ".gitignore": "e686c58dd3d4a1674d67084221870a068e5d67da27cef2b0b84a1fd5a393f643",
     "plugin.json": "11d450746661693eedfef114ff3deb2a29a007e4128938fa00028d0f218c57c9",
-    "README.md": "590828eae39e5f13a438945fdcec51da82fd337ae85f4b2717f9f61c34d6820b",
+    "README.md": "6d516e3f304f8141a0d173bf0b6a581a47952a00c33e4c80be56cce93c428e5b",
+    "scripts/build_chatgpt_archive.py": "6b131fe4f61d81136c9767253302b0a190e9b3b434f1883f28350e6c2d3c7284",
     "scripts/validate_package.py": "1a6f9d359013607bcf75e1d9a94a9313afceaee8b212aa7841e99a8c5fbdcc0d",
     "skills/s16fo-stock-research/agents/openai.yaml": "bb6a6301eda186e089b28341b22cb92639916ddd6f3e561edb7ca49eed8c06b4",
     "skills/s16fo-stock-research/assets/example-financial-summary.json": "c576e1d8ed31acf4ef8d03a46137b08b83ee866fa9e64c946a9ed4fea8c5217e",

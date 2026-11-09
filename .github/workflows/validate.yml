@@ -19,3 +19,5 @@ jobs:
         run: python -m pip install -r skills/s16fo-stock-research/requirements.txt
       - name: Check package and synthetic renderer behavior
         run: python scripts/validate_package.py
+      - name: Build and check the single-plugin ChatGPT upload archive
+        run: python scripts/build_chatgpt_archive.py dist/s16fo-stock-research-chatgpt.zip

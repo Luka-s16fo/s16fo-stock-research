@@ -25,6 +25,16 @@ Current research needs browsing or equivalent verified source access. Rendering 
 
 ## Use in a ChatGPT web workspace
 
+For the **New plugin** file-upload dialog, build a single-plugin ZIP:
+
+```sh
+python scripts/build_chatgpt_archive.py dist/s16fo-stock-research-chatgpt.zip
+```
+
+Choose that ZIP, then **Add plugin**. It contains one top-level plugin folder, a generated `.codex-plugin/plugin.json` compatibility manifest, and the skill resources. The builder checks ZIP integrity, a single manifest, exact resource bytes, and links after extraction. It does not prove acceptance by the live ChatGPT importer; verify that the plugin appears after upload.
+
+Do not upload a ZIP of this whole repository (which also contains marketplace and development files) or a standalone `s16fo-stock-research/SKILL.md` skill ZIP to this plugin dialog.
+
 A workspace administrator can import `https://github.com/AiR0z/s16fo-stock-research` through **Admin → Plugins → Add → Import marketplace**. Use the repository root (empty Path) and `main`, then choose who may install the plugin. GitHub authorization must include this private repository. Do not publish to the public directory or broaden workspace access unless that is intended.
 
 This is a private plugin-marketplace package, not an OpenAI API `/v1/skills` object and not a claim that a ZIP has been installed into a web account. See [OpenAI packaging](https://developers.openai.com/plugins/build/plugins) and [private GitHub import](https://learn.chatgpt.com/docs/enterprise/plugin-management) for supported surfaces and workspace controls.
@@ -57,6 +67,7 @@ This repository contains prompts, rendering code and synthetic fixtures. Keep re
 plugin.json                      Portable plugin manifest
 skills/s16fo-stock-research/      Standalone skill and its resources
 scripts/validate_package.py      Package validation and synthetic renderer smoke check
+scripts/build_chatgpt_archive.py Single-plugin ZIP for the ChatGPT upload dialog
 ```
 
 Run `python scripts/validate_package.py` from the repository root after editing. Reinstall or refresh the local plugin after changing installed files. For workspace GitHub imports, use the administrator's sync controls.
