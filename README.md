@@ -4,28 +4,28 @@ Research a listed company with six editable role prompts covering financials, th
 
 ## Start in a chat
 
-1. Download the [single-file research guide](https://github.com/AiR0z/s16fo-stock-research/releases/latest/download/s16fo-stock-research.md). It includes the research contract, financial definitions and all six role prompts.
+1. Download the [single-file research guide](https://github.com/Luka-s16fo/s16fo-stock-research/releases/latest/download/s16fo-stock-research.md). It includes the research contract, financial definitions and all six role prompts.
 2. Attach it to a chat and send the request below. You can use the guide in ChatGPT, Claude, Gemini and other assistants, including Copilot, Perplexity, Grok or DeepSeek, when the chat accepts a document of this size. If the uploader requires `.txt`, rename the file. In a chat without uploads, paste the sections needed for the task within its context limit.
 
 > Use the attached S16FO Stock Research guide to research Microsoft (NASDAQ: MSFT, common stock) as of the latest completed trading session. Link to the filings behind the figures and flag any missing evidence.
 
-Enable web search for current filings and prices, or attach dated source documents yourself. A single assistant can perform the six roles in sequence and label its reviews as self-checks. If it cannot draw the financial-summary image, it can return a provisional table with sources. The [complete skill ZIP](https://github.com/AiR0z/s16fo-stock-research/releases/latest/download/s16fo-stock-research-skill.zip) includes the Python renderer.
+Enable web search for current filings and prices, or attach dated source documents yourself. A single assistant can perform the six roles in sequence and label its reviews as self-checks. If it cannot draw the financial-summary image, it can return a provisional table with sources. The [complete skill ZIP](https://github.com/Luka-s16fo/s16fo-stock-research/releases/latest/download/s16fo-stock-research-skill.zip) includes the Python renderer.
 
 ## Install once for repeated use
 
 | App | How to use the skill |
 | --- | --- |
-| ChatGPT | If your workspace has Skills, open **Plugins → Skills → Add → Upload from your computer** and select the skill ZIP. For a **New plugin** dialog, select the separate [ChatGPT plugin ZIP](https://github.com/AiR0z/s16fo-stock-research/releases/latest/download/s16fo-stock-research-chatgpt.zip). [ChatGPT help](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) |
+| ChatGPT | If your workspace has Skills, open **Plugins → Skills → Add → Upload from your computer** and select the skill ZIP. For a **New plugin** dialog, select the separate [ChatGPT plugin ZIP](https://github.com/Luka-s16fo/s16fo-stock-research/releases/latest/download/s16fo-stock-research-chatgpt.zip). [ChatGPT help](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) |
 | Claude | Enable code execution, open **Customize → Skills → + → Create skill → Upload a skill** and select the skill ZIP. Enable the skill in the list. [Claude help](https://support.claude.com/en/articles/12512180-use-skills-in-claude) |
 | Gemini | Extract the skill ZIP. Open **Customize → Skills → Create → Upload**, select the inner `s16fo-stock-research` folder containing `SKILL.md` and save it. [Gemini help](https://support.google.com/gemini/answer/17094296) |
 | Claude Code | Extract the skill folder into `~/.claude/skills/`, then invoke `/s16fo-stock-research`. [Claude Code docs](https://code.claude.com/docs/en/skills) |
 | Codex | Extract the skill folder into `~/.agents/skills/`, then invoke `$s16fo-stock-research`. The marketplace commands below also install it. [Codex docs](https://learn.chatgpt.com/docs/build-skills) |
-| Gemini CLI | Run `gemini skills install https://github.com/AiR0z/s16fo-stock-research.git --path skills/s16fo-stock-research`. [Gemini CLI docs](https://geminicli.com/docs/cli/skills/) |
+| Gemini CLI | Run `gemini skills install https://github.com/Luka-s16fo/s16fo-stock-research.git --path skills/s16fo-stock-research`. [Gemini CLI docs](https://geminicli.com/docs/cli/skills/) |
 
 To install the Codex plugin from GitHub:
 
 ```sh
-codex plugin marketplace add AiR0z/s16fo-stock-research --ref main
+codex plugin marketplace add Luka-s16fo/s16fo-stock-research --ref main
 codex plugin add s16fo-stock-research@s16fo-research
 ```
 
