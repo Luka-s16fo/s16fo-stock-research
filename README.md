@@ -1,73 +1,60 @@
 # S16FO Stock Research
 
-Private skill and ChatGPT/Codex plugin for the S16FO v3.3 company-research approach. The plugin version is `1.0.0`.
+Research a listed company with six editable role prompts covering financials, the business, the market, numerical review, an investment challenge and a lead analyst's synthesis. The S16FO v3.3 workflow produces an English-language report with USD financials, links to filings, a financial-summary image and a record of the inputs and calculations.
 
-The workflow covers R0 Lead, R1 Financials, R2 Business, R3 Market, R4 Numerical Review and R5 Investment Skeptic. Shared instructions and each role prompt are separate files. Reports contain sourced financial-summary images and a reproducible research record. An Excel model is not a deliverable.
+## Start in a chat
 
-Actual multi-agent tools can run distinct agents. A host with one assistant performs sequential role passes and discloses that limitation. Activity summaries show verified work, remaining tasks and actual attempts; they do not expose private chain-of-thought or invent independent reviewers.
+1. Download the [single-file research guide](https://github.com/AiR0z/s16fo-stock-research/releases/latest/download/s16fo-stock-research.md). It includes the research contract, financial definitions and all six role prompts.
+2. Attach it to a chat and send the request below. You can use the guide in ChatGPT, Claude, Gemini and other assistants, including Copilot, Perplexity, Grok or DeepSeek, when the chat accepts a document of this size. If the uploader requires `.txt`, rename the file. In a chat without uploads, paste the sections needed for the task within its context limit.
 
-## Use in ChatGPT desktop or Codex
+> Use the attached S16FO Stock Research guide to research Microsoft (NASDAQ: MSFT, common stock) as of the latest completed trading session. Link to the filings behind the figures and flag any missing evidence.
 
-Register this repository as a private marketplace and install its plugin with a current supported CLI:
+Enable web search for current filings and prices, or attach dated source documents yourself. A single assistant can perform the six roles in sequence and label its reviews as self-checks. If it cannot draw the financial-summary image, it can return a provisional table with sources. The [complete skill ZIP](https://github.com/AiR0z/s16fo-stock-research/releases/latest/download/s16fo-stock-research-skill.zip) includes the Python renderer.
+
+## Install once for repeated use
+
+| App | How to use the skill |
+| --- | --- |
+| ChatGPT | If your workspace has Skills, open **Plugins → Skills → Add → Upload from your computer** and select the skill ZIP. For a **New plugin** dialog, select the separate [ChatGPT plugin ZIP](https://github.com/AiR0z/s16fo-stock-research/releases/latest/download/s16fo-stock-research-chatgpt.zip). [ChatGPT help](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) |
+| Claude | Enable code execution, open **Customize → Skills → + → Create skill → Upload a skill** and select the skill ZIP. Enable the skill in the list. [Claude help](https://support.claude.com/en/articles/12512180-use-skills-in-claude) |
+| Gemini | Extract the skill ZIP. Open **Customize → Skills → Create → Upload**, select the inner `s16fo-stock-research` folder containing `SKILL.md` and save it. [Gemini help](https://support.google.com/gemini/answer/17094296) |
+| Claude Code | Extract the skill folder into `~/.claude/skills/`, then invoke `/s16fo-stock-research`. [Claude Code docs](https://code.claude.com/docs/en/skills) |
+| Codex | Extract the skill folder into `~/.agents/skills/`, then invoke `$s16fo-stock-research`. The marketplace commands below also install it. [Codex docs](https://learn.chatgpt.com/docs/build-skills) |
+| Gemini CLI | Run `gemini skills install https://github.com/AiR0z/s16fo-stock-research.git --path skills/s16fo-stock-research`. [Gemini CLI docs](https://geminicli.com/docs/cli/skills/) |
+
+To install the Codex plugin from GitHub:
 
 ```sh
 codex plugin marketplace add AiR0z/s16fo-stock-research --ref main
 codex plugin add s16fo-stock-research@s16fo-research
 ```
 
-GitHub access to this private repository is required. Refresh the Plugins/Skills directory or start a new chat after installation. In ChatGPT, select the installed skill with `@`; in Codex, invoke `$s16fo-stock-research`. Merely cloning this repository does not install it in a ChatGPT web workspace.
+For a ChatGPT workspace marketplace import, use this repository's URL, branch `main` and the repository root. An administrator controls availability in that workspace. [Workspace plugin management](https://learn.chatgpt.com/docs/enterprise/plugin-management)
 
-Example request:
+## Edit the method
 
-> Research the selected share class of a listed company as of the latest completed trading session. Use the S16FO workflow, show actual progress, and deliver the English/USD report, financial-summary image and research record.
+Edit the [shared instructions](skills/s16fo-stock-research/references/shared.md), an individual [role prompt](skills/s16fo-stock-research/references/roles), or the [research contract](skills/s16fo-stock-research/references/research-contract.md). The [skill entry point](skills/s16fo-stock-research/SKILL.md) explains how a full run or a targeted update uses these files. Apply new defaults to subsequent runs and preserve the prompts used in earlier reports.
 
-Current research needs browsing or equivalent verified source access. Rendering needs Python and the libraries in the skill's `requirements.txt`. Agent execution and publication depend on tools actually available in the host.
+## Render the financial summary
 
-## Use in a ChatGPT web workspace
-
-For the **New plugin** file-upload dialog, build a single-plugin ZIP:
-
-```sh
-python scripts/build_chatgpt_archive.py dist/s16fo-stock-research-chatgpt.zip
-```
-
-Choose that ZIP, then **Add plugin**. It contains one top-level plugin folder, a generated `.codex-plugin/plugin.json` compatibility manifest, an icon, and the skill resources. The builder checks required listing fields (including `interface.capabilities`, `logo` and `composerIcon`), field types and length limits, the packaged square SVG, ZIP integrity, a single manifest, exact resource bytes, and links after extraction. It does not prove acceptance by the live ChatGPT importer; verify that the plugin appears after upload.
-
-Do not upload a ZIP of this whole repository (which also contains marketplace and development files) or a standalone `s16fo-stock-research/SKILL.md` skill ZIP to this plugin dialog.
-
-A workspace administrator can import `https://github.com/AiR0z/s16fo-stock-research` through **Admin → Plugins → Add → Import marketplace**. Use the repository root (empty Path) and `main`, then choose who may install the plugin. GitHub authorization must include this private repository. Do not publish to the public directory or broaden workspace access unless that is intended.
-
-This is a private plugin-marketplace package, not an OpenAI API `/v1/skills` object and not a claim that a ZIP has been installed into a web account. See [OpenAI packaging](https://developers.openai.com/plugins/build/plugins) and [private GitHub import](https://learn.chatgpt.com/docs/enterprise/plugin-management) for supported surfaces and workspace controls.
-
-## Edit prompts
-
-Edit `skills/s16fo-stock-research/references/shared.md` or the selected `references/roles/R0.md`–`R5.md`. The full policy is in `references/research-contract.md`. Preserve the run's exact prompt snapshots, record changes in Git, and apply updated defaults to new runs. A requested role rerun keeps the prior shared and unrelated prompts unless the user includes them in the change.
-
-This is a reusable instruction package. It does not supply a dashboard editor, execution scheduler or durable run database. The host records the actual activity and prompt snapshots according to its capabilities.
-
-## Financial image
-
-From `skills/s16fo-stock-research`:
+From `skills/s16fo-stock-research/`, try the bundled synthetic example:
 
 ```sh
 python -m pip install -r requirements.txt
 python scripts/render_financial_summary.py assets/example-financial-summary.json output/example.png --record output/example-record.json
 ```
 
-The included data is visibly synthetic and has no real issuer. For an actual report, use accepted source observations and checked formulas. The renderer checks structure and arithmetic, not the truth of an external source. Inspect the image and keep real source links outside it. See `references/financial-input.md` for input conventions.
+For an actual report, supply checked inputs and real source links. The renderer verifies the data structure and supported arithmetic. The analyst verifies the figures against the filings and places clickable source notes below the image. [Input format](skills/s16fo-stock-research/references/financial-input.md)
 
-## Privacy and integrations
+## Build the downloads
 
-This repository contains prompts, rendering code and synthetic fixtures. Keep report outputs, portfolio data, credentials and private source documents outside Git. No publication destination, account identifier or API key is packaged. Brain is optional and is used only through an existing authorized connector when the user asks to read or save there; this package does not change the dashboard's Brain integration.
+From the repository root with Python 3.12:
 
-## Layout
-
-```text
-.agents/plugins/marketplace.json  Private marketplace entry
-plugin.json                      Portable plugin manifest
-skills/s16fo-stock-research/      Standalone skill and its resources
-scripts/validate_package.py      Package validation and synthetic renderer smoke check
-scripts/build_chatgpt_archive.py Single-plugin ZIP for the ChatGPT upload dialog
+```sh
+python -m pip install -r skills/s16fo-stock-research/requirements.txt
+python scripts/validate_package.py
+python scripts/build_portable.py dist
+python scripts/build_chatgpt_archive.py dist/s16fo-stock-research-chatgpt.zip
 ```
 
-Run `python scripts/validate_package.py` from the repository root after editing. Reinstall or refresh the local plugin after changing installed files. For workspace GitHub imports, use the administrator's sync controls.
+After an intentional source change, review the diff and run `python scripts/validate_package.py --write-manifest` to update the package hashes before verifying the build. Keep portfolio data, credentials and private reports outside the package.

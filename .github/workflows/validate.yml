@@ -21,3 +21,5 @@ jobs:
         run: python scripts/validate_package.py
       - name: Build and check the single-plugin ChatGPT upload archive
         run: python scripts/build_chatgpt_archive.py dist/s16fo-stock-research-chatgpt.zip
+      - name: Build the standalone skill ZIP and chat instructions
+        run: python scripts/build_portable.py dist

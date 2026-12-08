@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate this private plugin package and run its offline renderer checks."""
+"""Validate the skill package and run its offline renderer checks."""
 from __future__ import annotations
 
 import argparse
@@ -39,7 +39,7 @@ def main():
     args = parser.parse_args()
     try:
         plugin = json.loads((ROOT / "plugin.json").read_text(encoding="utf-8"))
-        assert plugin["name"] == "s16fo-stock-research" and plugin["version"] == "1.0.0"
+        assert plugin["name"] == "s16fo-stock-research"
         assert plugin["$schema"] == "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
         assert "mcpServers" not in plugin and not (ROOT / "mcp.json").exists(), "This package does not introduce a connector"
         marketplace = json.loads((ROOT / ".agents/plugins/marketplace.json").read_text(encoding="utf-8"))
@@ -55,7 +55,8 @@ def main():
         assert text.startswith("---\n") and "\n---\n" in text[4:]
         header = text.split("---", 2)[1]
         assert re.search(r"(?m)^name: s16fo-stock-research$", header)
-        assert re.search(r"(?m)^description: .+", header)
+        description = re.search(r"(?m)^description: (.+)$", header)
+        assert description and len(description[1]) <= 200, "Use a skill description that fits Claude's 200-character limit"
         assert not re.search(r"\[TODO:|\[FIXME:", text), "Unfinished skill scaffold"
         for markdown in SKILL.rglob("*.md"):
             content = markdown.read_text(encoding="utf-8")
@@ -71,11 +72,11 @@ def main():
         for path in package_files():
             assert not path.name.startswith(".env") and "secrets" not in path.relative_to(ROOT).parts
         contents = hashes()
+        data = {"schemaVersion": 1, "pluginVersion": plugin["version"], "researchStandard": "v3.3", "sha256": contents}
         if args.write_manifest:
-            data = {"schemaVersion": 1, "pluginVersion": plugin["version"], "researchStandard": "v3.3", "sha256": contents}
             MANIFEST.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8", newline="\n")
         else:
-            assert json.loads(MANIFEST.read_text(encoding="utf-8"))["sha256"] == contents, "Package changed: review it, then run with --write-manifest"
+            assert json.loads(MANIFEST.read_text(encoding="utf-8")) == data, "Package changed: review it, then run with --write-manifest"
         subprocess.run(
             [sys.executable, "-B", "-m", "unittest", "discover", "-s", str(SKILL / "scripts"), "-p", "test_*.py"],
             cwd=ROOT, check=True,

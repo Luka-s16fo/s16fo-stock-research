@@ -12,13 +12,11 @@ import json
 import math
 from pathlib import Path, PurePosixPath
 import re
-import stat
 import tempfile
 import xml.etree.ElementTree as ET
-from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+from zipfile import ZipFile
 
-ROOT = Path(__file__).resolve().parents[1]
-PREFIX = "s16fo-stock-research"
+from skill_package import PREFIX, ROOT, skill_contents, write_zip
 
 
 def validate_manifest(metadata: dict) -> None:
@@ -126,41 +124,14 @@ def archive_contents() -> dict[str, bytes]:
             raise ValueError(f"Invalid packaged SVG asset: {relative}")
         contents[relative] = source.read_bytes()
         validate_icon(contents[relative])
-    skill_root = ROOT / "skills" / PREFIX
-    for path in sorted(skill_root.rglob("*")):
-        relative = path.relative_to(ROOT)
-        if path.is_symlink():
-            raise ValueError(f"Symlink cannot be packaged: {relative}")
-        if not path.is_file() or "__pycache__" in relative.parts or path.suffix in {".pyc", ".pyo"}:
-            continue
-        contents[relative.as_posix()] = path.read_bytes()
-    if f"skills/{PREFIX}/SKILL.md" not in contents:
-        raise ValueError("Missing skill entrypoint")
+    for relative, data in skill_contents().items():
+        contents[f"skills/{PREFIX}/{relative}"] = data
     return contents
 
 
 def write_archive(output: Path) -> dict[str, bytes]:
     contents = archive_contents()
-    # A single explicit top-level directory works with both archive-root and
-    # one-folder importers. Every parent directory has an explicit ZIP entry.
-    directories = {PREFIX}
-    for relative in contents:
-        parent = PurePosixPath(PREFIX, relative).parent
-        while str(parent) != ".":
-            directories.add(parent.as_posix())
-            parent = parent.parent
-    output.parent.mkdir(parents=True, exist_ok=True)
-    with ZipFile(output, "w", compression=ZIP_DEFLATED) as archive:
-        for directory in sorted(directories):
-            item = ZipInfo(directory + "/", date_time=(2026, 1, 1, 0, 0, 0))
-            item.create_system = 3
-            item.external_attr = ((stat.S_IFDIR | 0o755) << 16) | 0x10
-            archive.writestr(item, b"")
-        for relative, data in sorted(contents.items()):
-            item = ZipInfo(f"{PREFIX}/{relative}", date_time=(2026, 1, 1, 0, 0, 0))
-            item.create_system = 3
-            item.external_attr = (stat.S_IFREG | 0o644) << 16
-            archive.writestr(item, data, compress_type=ZIP_DEFLATED)
+    write_zip(output, contents)
     return contents
 
 

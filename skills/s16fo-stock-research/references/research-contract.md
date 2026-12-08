@@ -76,7 +76,7 @@ Separate reported facts, management guidance, external forecasts, calculations, 
 
 SOURCE HYPERLINK STANDARD
 
-Write descriptive source hyperlinks directly inside the sentence or bullet they support. In Markdown, use [descriptive English anchor](verified English-source URL). In a PDF or Word document, embed the same link on the corresponding words and verify it is clickable. In the research record, preserve source URLs, descriptive English anchors, source dates, page/section references and supported observations. Render the Financial summary source note as real text with clickable hyperlinks separately below the image.
+Write descriptive source hyperlinks directly inside the sentence or bullet they support. In Markdown, use `[descriptive English anchor](verified English-source URL)`. In a PDF or Word document, embed the same link on the corresponding words and verify it is clickable. In the research record, preserve source URLs, descriptive English anchors, source dates, page/section references and supported observations. Render the Financial summary source note as real text with clickable hyperlinks separately below the image.
 
 Link the document, announcement, regulator or publisher name that the reader naturally encounters: for example, "The company's [Q3 2026 results](https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1029/2026102901787.pdf) provide reported inputs for the financial summary." This is a formatting example using an existing source, not a request to reuse this issuer for other reports.
 
@@ -369,7 +369,7 @@ Freeze a Run Packet before each assigned task:
 
 An unresolved internal field is not an invented zero. Resolve essential security/cutoff choices before execution. Put the assembled-prompt SHA256 in an external attempt provenance envelope after assembly, never inside the prompt or Run Packet itself. If no calculation/hashing tool is available, retain exact content and version labels, record hashes as unavailable with a reason, and do not claim machine verification.
 
-The shared block and each R0-R5 assignment are separately editable defaults. In a file-based host, retain explicit revisions or version-controlled snapshots; in ordinary ChatGPT, record the exact effective texts and approved changes in the research record. A dashboard is optional. A prompt change is not itself authorization to start research, overwrite history or publish externally.
+The shared block and each R0-R5 assignment are separately editable defaults. In a file-based host, retain explicit revisions or version-controlled snapshots. In a chat, record the exact effective texts and approved changes in the research record. A dashboard is optional. A prompt change is not itself authorization to start research, overwrite history or publish externally.
 
 Assemble the task prompt in this order:
 1. Effective research/output contract and current authorized user requirements.

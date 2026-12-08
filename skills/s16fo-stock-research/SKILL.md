@@ -1,11 +1,11 @@
 ---
 name: s16fo-stock-research
-description: Research listed companies and produce S16FO investment reports with sourced financial-summary images, reproducible records and evidence-based review; use for company reports, targeted research updates, or edits to the S16FO role prompts.
+description: Research listed companies with the S16FO workflow. Use for evidence-backed equity reports, financial summaries, targeted research updates, and edits to the six research roles.
 ---
 
 # S16FO Stock Research
 
-Use this portable v3.3 workflow for company-level equity research. Honor the user's current security, scope and authorized actions. This skill does not install an agent runtime, dashboard, connector or account integration.
+Use the S16FO v3.3 workflow for company-level equity research. Follow the user's choice of security, research scope and authorized actions.
 
 ## Load only the relevant guidance
 
@@ -27,6 +27,8 @@ Check whether current-source access, calculations, file/image rendering and actu
 - **One-assistant mode:** perform the same role responsibilities sequentially. State that one assistant performed role passes and self-checks; independent agent review was unavailable. Do not rename six role passes as six agents, invent parallel executions, or claim fresh-context independence. A new heading or reset claim inside the same conversation is not an independent reviewer.
 
 Use available tools without assuming tool names. A capability gap must narrow the deliverable or conclusion and be stated briefly; never invent current data, a completed check, a source, an image or a downloadable file. A clearly labeled provisional evidence note is valid partial work, with missing artifacts/provenance stated; it is not a completed S16FO report.
+
+In a chat without browsing, work from dated filings, price data and other evidence the user supplies. Identify the specific missing source before making a claim that depends on it. If image rendering is unavailable, show the verified financial rows and their source links as a provisional table. For a text-only response, the research record can be an inline JSON block.
 
 ## Produce and review the research
 
