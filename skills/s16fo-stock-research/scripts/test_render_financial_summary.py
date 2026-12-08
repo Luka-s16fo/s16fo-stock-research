@@ -23,12 +23,19 @@ class FinancialSummaryTests(unittest.TestCase):
 
     def test_complete_fixture_with_negative_cash_zero_and_loss(self):
         record = renderer.prepare(self.data)
-        self.assertEqual(len(record["rows"]), 18)
+        self.assertEqual([r["metric"] for r in record["rows"]], [
+            "Revenue", "Revenue YoY", "Gross profit", "Gross margin", "EBITDA", "EBITDA YoY",
+            "EBITDA margin", "EBIT", "EBIT margin", "Net income", "Net margin", "Diluted EPS",
+            "EPS YoY", "Net debt", "Net debt / EBITDA", "Capex", "Capex YoY", "Capex / revenue",
+            "Free cash flow", "FCF / EBITDA", "Market capitalization", "Enterprise value",
+            "EV / revenue", "EV / EBITDA", "P/E",
+        ])
+        values = {r["metric"]: r["values"] for r in record["rows"]}
         self.assertEqual(len(record["periods"]), 6)
-        self.assertEqual(record["rows"][6]["values"]["2024A"], 0)
-        self.assertLess(record["rows"][7]["values"]["2025A"], 0)
-        self.assertEqual(record["rows"][-1]["values"]["2025A"], "n.m.")
-        self.assertEqual(record["rows"][5]["values"]["2026E"], "n.a.")
+        self.assertEqual(values["Net debt"]["2024A"], 0)
+        self.assertLess(values["Net debt / EBITDA"]["2025A"], 0)
+        self.assertEqual(values["P/E"]["2025A"], "n.m.")
+        self.assertEqual(values["Diluted EPS"]["2026E"], "n.a.")
         self.assertEqual(renderer.format_value(-0.2, "USD"), "(0.20)")
         self.assertEqual(renderer.format_value(-0.095, "%"), "(9.5%)")
         self.assertEqual(renderer.format_value(0, "USDm"), "0")
@@ -69,9 +76,114 @@ class FinancialSummaryTests(unittest.TestCase):
             renderer.prepare(self.data)
 
     def test_calculated_ebitda_needs_semantic_bridge(self):
-        self.data["observations"][0]["metric"] = "Revenue"
+        self.row("EBITDA")["label"] = "Calculated EBITDA"
+        da = next(observation for observation in self.data["observations"] if observation["metric"] == "D&A")
+        da["metric"] = "Revenue"
         with self.assertRaisesRegex(ValueError, "EBITDA needs"):
             renderer.prepare(self.data)
+
+    def cash_flow_document(self):
+        return {
+            "title": "Cash flow check", "currency": "USD", "money_unit": "USDm",
+            "periods": [{"key": "FY", "label": "2025A", "kind": "actual", "year": 2025}],
+            "sources": [{"id": "filing", "label": "Synthetic filing", "url": "https://example.com/filing"}],
+            "observations": [
+                {"id": "cash", "metric": "CFO", "period": "FY", "unit": "USDm", "value": 8, "source_id": "filing"},
+            ],
+            "rows": [
+                {"metric": "Capex", "unit": "USDm", "values": {"FY": 12},
+                 "provenance": {"FY": {"id": "spend", "kind": "sourced", "source_id": "filing"}}},
+                {"metric": "Free cash flow", "unit": "USDm", "values": {"FY": -4},
+                 "provenance": {"FY": {"id": "free", "kind": "calculated",
+                                       "formula": {"op": "subtract", "inputs": ["cash", "spend"]}}}},
+            ],
+        }
+
+    def test_fcf_uses_same_period_cfo_and_positive_displayed_capex(self):
+        for spend, expected in ((12, -4), (8, 0), (0, 8)):
+            with self.subTest(spend=spend):
+                document = self.cash_flow_document()
+                document["rows"][0]["values"]["FY"] = spend
+                document["rows"][1]["values"]["FY"] = expected
+                record = renderer.prepare(document)
+                self.assertEqual(record["observations"]["free"]["value"], expected)
+                self.assertEqual(record["displayed_source_ids"], ["filing"])
+
+    def test_fcf_rejects_alternate_definitions_and_mismatched_inputs(self):
+        for change, message in (("sourced", "CFO minus Capex"), ("add", "CFO minus Capex"),
+                                ("wrong CFO metric", "same-period CFO"), ("wrong CFO period", "same-period CFO"),
+                                ("alternate Capex", "Capex cell displayed"), ("signed outflow", "nonnegative")):
+            with self.subTest(change=change):
+                document = self.cash_flow_document()
+                capex, fcf = document["rows"]
+                cfo = document["observations"][0]
+                formula = fcf["provenance"]["FY"]["formula"]
+                if change == "sourced":
+                    fcf["provenance"]["FY"] = {"id": "free", "kind": "sourced", "source_id": "filing"}
+                elif change == "add":
+                    formula["op"] = "sum"
+                    fcf["values"]["FY"] = 20
+                elif change == "wrong CFO metric":
+                    cfo["metric"] = "Adjusted EBITDA"
+                elif change == "wrong CFO period":
+                    cfo["period"] = "prior FY"
+                elif change == "alternate Capex":
+                    document["observations"].append(dict(cfo, id="other", metric="Capex", value=12))
+                    formula["inputs"][1] = "other"
+                else:
+                    capex["values"]["FY"] = -12
+                    fcf["values"]["FY"] = 20
+                with self.assertRaisesRegex(ValueError, message):
+                    renderer.prepare(document)
+
+    def test_calculated_cfo_and_source_signed_capex_preserve_the_bridge(self):
+        document = self.cash_flow_document()
+        cfo = document["observations"][0]
+        document["observations"].extend([
+            dict(cfo, id="ytd", value=5), dict(cfo, id="remainder", value=3),
+            dict(cfo, id="outflow", metric="PP&E cash outflow", value=-12),
+        ])
+        del cfo["source_id"]
+        cfo["formula"] = {"op": "sum", "inputs": ["ytd", "remainder"]}
+        document["rows"][0]["provenance"]["FY"] = {
+            "id": "spend", "kind": "calculated", "formula": {"op": "absolute", "inputs": ["outflow"]},
+        }
+        record = renderer.prepare(document)
+        self.assertEqual(record["observations"]["cash"]["provenance"]["kind"], "calculated")
+        self.assertEqual(record["observations"]["free"]["value"], -4)
+
+    def test_missing_fcf_inputs_preserve_missing_value(self):
+        document = self.cash_flow_document()
+        document["observations"] = []
+        document["rows"][1]["values"]["FY"] = None
+        document["rows"][1]["provenance"] = {}
+        record = renderer.prepare(document)
+        self.assertIn("Free cash flow", record["omitted_metrics"])
+        self.assertNotIn("free", record["observations"])
+
+    def test_fcf_conversion_uses_the_displayed_cells(self):
+        document = self.cash_flow_document()
+        ebitda = {"metric": "EBITDA", "unit": "USDm", "values": {"FY": 10},
+                  "provenance": {"FY": {"id": "earnings", "kind": "sourced", "source_id": "filing"}}}
+        conversion = {"metric": "FCF / EBITDA", "unit": "%", "values": {"FY": -0.4},
+                      "provenance": {"FY": {"id": "ratio", "kind": "calculated",
+                                            "formula": {"op": "positive_ratio", "inputs": ["free", "earnings"]}}}}
+        document["rows"].extend([ebitda, conversion])
+        for denominator, expected in ((10, -0.4), (0, "n.m."), (-10, "n.m.")):
+            with self.subTest(denominator=denominator):
+                ebitda["values"]["FY"] = denominator
+                conversion["values"]["FY"] = expected
+                self.assertEqual(renderer.prepare(document)["observations"]["ratio"]["value"], expected)
+
+        ebitda["values"]["FY"] = 10
+        conversion["values"]["FY"] = -0.4
+        document["observations"].append(dict(document["observations"][0], metric="Vendor FCF", id="vendor", value=-4))
+        conversion["provenance"]["FY"]["formula"]["inputs"][0] = "vendor"
+        with self.assertRaisesRegex(ValueError, "displayed same-period FCF"):
+            renderer.prepare(document)
+        conversion["provenance"]["FY"] = {"id": "ratio", "kind": "sourced", "source_id": "filing"}
+        with self.assertRaisesRegex(ValueError, "displayed same-period FCF"):
+            renderer.prepare(document)
 
     def test_negative_earnings_cannot_produce_numeric_pe(self):
         pe = self.row("P/E")
@@ -81,10 +193,9 @@ class FinancialSummaryTests(unittest.TestCase):
             renderer.prepare(self.data)
 
     def test_missing_denominator_is_unavailable_and_never_zero_filled(self):
+        self.data["rows"] = [self.row(metric) for metric in ("EBIT", "EBITDA", "Net debt", "Net debt / EBITDA")]
         self.row("EBITDA")["values"]["2024A"] = None
         self.row("Net debt / EBITDA")["values"]["2024A"] = None
-        self.row("FCF / EBITDA")["values"]["2024A"] = None
-        self.row("EV / EBITDA")["values"]["2024A"] = None
         record = renderer.prepare(self.data)
         row = next(r for r in record["rows"] if r["metric"] == "Net debt / EBITDA")
         self.assertEqual(row["values"]["2024A"], "n.a.")
@@ -108,6 +219,7 @@ class FinancialSummaryTests(unittest.TestCase):
         row["values"]["2028E"] = 1400
         row["provenance"]["2028E"] = {"id": "cap-2028E", "kind": "sourced", "source_id": "example-consensus"}
         self.row("Diluted EPS")["values"] = {}
+        self.row("EPS YoY")["values"] = {}
         record = renderer.prepare(self.data)
         self.assertIn("Diluted EPS", record["omitted_metrics"])
         self.assertIn("2028E", record["omitted_periods"])
@@ -130,18 +242,24 @@ class FinancialSummaryTests(unittest.TestCase):
                 self.assertEqual(image.mode, "RGBA")
                 self.assertEqual(image.getpixel((0, 0)), (255, 255, 255, 255))
                 labels = json.loads(image.info["Description"])
-                self.assertEqual(len(labels["metrics"]), 18)
-                self.assertIn("Calculated EBITDA", labels["metrics"])
+                self.assertEqual(len(labels["metrics"]), 25)
+                self.assertIn("Gross Profit", labels["display_metrics"])
+                self.assertIn("FCF", labels["display_metrics"])
                 self.assertEqual(labels["periods"][-2:], ["2026E", "2027E"])
+                self.assertEqual(labels["display_periods"], [
+                    "FY-3A\nDec 2023", "FY-2A\nDec 2024", "FY-1A\nDec 2025",
+                    "TTM\nSep 2026", "FY+1E\nDec 2026", "FY+2E\nDec 2027",
+                ])
                 colors = image.getcolors(maxcolors=image.width * image.height)
                 rgb = {color[:3] for _, color in colors}
-                self.assertIn((36, 95, 135), rgb)  # blue header
-                self.assertIn((22, 115, 66), rgb)  # green sourced amounts
-                self.assertIn((23, 33, 43), rgb)  # black calculated amounts
+                self.assertIn((24, 52, 77), rgb)   # historical and trailing periods
+                self.assertIn((71, 109, 139), rgb) # estimates
+                self.assertIn((240, 243, 245), rgb) # principal row bands
             record = json.loads(audit.read_text(encoding="utf-8"))
             self.assertEqual(len(record["sources"]), 2)
             self.assertIn("formula", record["observations"]["net-margin:2024A"]["provenance"])
-            self.assertEqual(record["rows"][5]["values"]["2026E"], "n.a.")
+            eps = next(row for row in record["rows"] if row["metric"] == "Diluted EPS")
+            self.assertEqual(eps["values"]["2026E"], "n.a.")
             self.assertIn("EXAMPLE", record["title"])
 
     def test_cli_invalid_input_writes_no_image(self):

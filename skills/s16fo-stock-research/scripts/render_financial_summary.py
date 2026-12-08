@@ -23,8 +23,11 @@ from urllib.parse import urlsplit
 
 # Stable report order; labels may preserve a more precise issuer definition.
 METRICS = (
-    ("Revenue", "USDm"), ("Revenue YoY", "%"), ("EBITDA", "USDm"),
-    ("Net income", "USDm"), ("Net margin", "%"), ("Diluted EPS", "USD"),
+    ("Revenue", "USDm"), ("Revenue YoY", "%"),
+    ("Gross profit", "USDm"), ("Gross margin", "%"),
+    ("EBITDA", "USDm"), ("EBITDA YoY", "%"), ("EBITDA margin", "%"),
+    ("EBIT", "USDm"), ("EBIT margin", "%"),
+    ("Net income", "USDm"), ("Net margin", "%"), ("Diluted EPS", "USD"), ("EPS YoY", "%"),
     ("Net debt", "USDm"), ("Net debt / EBITDA", "x"), ("Capex", "USDm"),
     ("Capex YoY", "%"), ("Capex / revenue", "%"), ("Free cash flow", "USDm"),
     ("FCF / EBITDA", "%"), ("Market capitalization", "USDm"),
@@ -32,7 +35,18 @@ METRICS = (
     ("EV / EBITDA", "x"), ("P/E", "x"),
 )
 UNITS = dict(METRICS)
-BLUE, GREEN, BLACK = "#245F87", "#167342", "#17212B"
+DISPLAY_LABELS = {
+    "Revenue YoY": "YoY", "Gross profit": "Gross Profit", "Gross margin": "Gross Margin",
+    "EBITDA YoY": "YoY", "EBITDA margin": "EBITDA Margin", "EBIT margin": "EBIT Margin",
+    "Net income": "Net Income", "Net margin": "Net Margin", "Net debt": "Net Debt",
+    "Net debt / EBITDA": "Net Debt/EBITDA", "Capex / revenue": "Capex/Revenue",
+    "Free cash flow": "FCF", "FCF / EBITDA": "FCF/EBITDA",
+    "Market capitalization": "Market Cap", "Enterprise value": "EV",
+    "EV / revenue": "EV/Revenue", "EV / EBITDA": "EV/EBITDA",
+}
+DISPLAY_UNITS = {"USDm": "USD m", "USD": "USD/share", "%": "%", "x": "x"}
+MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+NAVY, ESTIMATE_BLUE, BAND = "#18344D", "#476D8B", "#F0F3F5"
 MISSING, NONMEANINGFUL = "n.a.", "n.m."
 
 
@@ -150,7 +164,7 @@ def prepare(document):
                 raise ValueError(f"Period {key}: period_end must be an ISO date (YYYY-MM-DD)") from None
 
     rows = document.get("rows")
-    require(isinstance(rows, list) and 0 < len(rows) <= 18, "rows must contain 1–18 supported metrics")
+    require(isinstance(rows, list) and 0 < len(rows) <= len(METRICS), f"rows must contain 1–{len(METRICS)} supported metrics")
     by_metric, observations, cell_ids = {}, {}, {}
 
     def register(identifier, value, unit, provenance, metric="", period=""):
@@ -165,8 +179,9 @@ def prepare(document):
         require(isinstance(observation, dict) and number(observation.get("value")), "Supporting observations require finite numeric values")
         unit = observation.get("unit")
         require(unit in {"USDm", "USD", "%", "x"}, "Unknown supporting observation unit")
-        register(observation.get("id"), observation["value"], unit,
-                 {"kind": "sourced", "source_id": observation.get("source_id")},
+        provenance = {field: observation[field] for field in ("source_id", "formula") if field in observation}
+        provenance["kind"] = "calculated" if "formula" in provenance else "sourced"
+        register(observation.get("id"), observation["value"], unit, provenance,
                  observation.get("metric", ""), observation.get("period", ""))
 
     for row in rows:
@@ -184,6 +199,8 @@ def prepare(document):
             normalized[key] = value
             if value == MISSING:
                 continue
+            if metric == "Capex":
+                require(number(value) and value >= 0, f"Capex/{key}: cash expenditure must be a nonnegative amount")
             prov = provenance.get(key)
             require(isinstance(prov, dict), f"{metric}/{key}: a supported cell requires provenance")
             identifier = register(prov.get("id"), value, row["unit"], prov, metric, key)
@@ -224,6 +241,30 @@ def prepare(document):
 
     for identifier in observations:
         verify(identifier)
+
+    fcf = by_metric.get("Free cash flow", {})
+    for key, value in fcf.get("values", {}).items():
+        if value == MISSING:
+            continue
+        provenance = fcf["provenance"][key]
+        formula = provenance.get("formula", {})
+        require(provenance["kind"] == "calculated" and formula.get("op") == "subtract",
+                f"Free cash flow/{key}: calculate FCF as CFO minus Capex")
+        cfo_id, capex_id = formula["inputs"]
+        cfo = observations[cfo_id]
+        require(str(cfo["metric"]).strip().casefold() in {"cfo", "operating cash flow", "cash flow from operations"}
+                and cfo["period"] == key, f"Free cash flow/{key}: first input must be same-period CFO")
+        require(capex_id == cell_ids.get(("Capex", key)),
+                f"Free cash flow/{key}: subtract the Capex cell displayed for the same period")
+
+    conversion = by_metric.get("FCF / EBITDA", {})
+    for key, value in conversion.get("values", {}).items():
+        if value == MISSING:
+            continue
+        formula = conversion["provenance"][key].get("formula", {})
+        required_inputs = [cell_ids.get(("Free cash flow", key)), cell_ids.get(("EBITDA", key))]
+        require(formula.get("op") in {"divide", "positive_ratio"} and formula.get("inputs") == required_inputs,
+                f"FCF / EBITDA/{key}: divide the displayed same-period FCF by EBITDA")
 
     for metric, denominator in (("Net debt / EBITDA", "EBITDA"), ("FCF / EBITDA", "EBITDA"),
                                 ("EV / EBITDA", "EBITDA"), ("EV / revenue", "Revenue"),
@@ -295,92 +336,105 @@ def format_value(value, unit):
     return f"({rendered}{suffix})" if scaled < 0 and round(abs(scaled), decimals) != 0 else rendered + suffix
 
 
+def period_headers(periods):
+    """Use fiscal-year offsets and show the verified closing month when available."""
+    latest_actual = max((p["year"] for p in periods if p["kind"] == "actual"), default=None)
+    if latest_actual is None:
+        first_estimate = min((p["year"] for p in periods if p["kind"] == "estimate"), default=1)
+        latest_actual = first_estimate - 1
+    headers = []
+    for period in periods:
+        kind = period["kind"]
+        if kind == "actual":
+            role = f"FY-{latest_actual - period['year'] + 1}A"
+        elif kind == "estimate":
+            role = f"FY+{period['year'] - latest_actual}E"
+        else:
+            role = "TTM"
+        if "period_end" in period:
+            end = date.fromisoformat(period["period_end"])
+            closing = f"{MONTHS[end.month - 1]} {end.year}"
+        else:
+            closing = str(period["year"])
+        headers.append(f"{role}\n{closing}")
+    return headers
+
+
 def render(record, output_path, width=2800):
-    """Draw an opaque, publication-ready PNG using matplotlib's headless backend."""
+    """Draw the financial table. Report captions and source notes accompany the PNG."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     from matplotlib.patches import Rectangle
 
     require(isinstance(width, int) and 1200 <= width <= 6000, "width must be between 1200 and 6000 pixels")
-    # Relative dimensions make the layout deterministic at every resolution.
-    row_heights = [max(48, 26 * len(textwrap.wrap(row["label"], 34)) + 14) for row in record["rows"]]
-    note_lines = []
-    for note in record["notes"]:
-        note_lines.extend(textwrap.wrap(note, 145))
-    title_lines = textwrap.wrap(record["title"], 100)
-    subtitle_lines = textwrap.wrap(record["subtitle"], 145) if record["subtitle"] else []
-    top = 48 + 31 * len(title_lines) + 23 * len(subtitle_lines)
-    header_height, footer_height = 58, 108 + 20 * len(note_lines)
-    base_width = 1600
-    base_height = top + header_height + sum(row_heights) + footer_height + 24
+    output_path = Path(output_path)
+    require(output_path.suffix.lower() == ".png", "Output must use the .png extension")
+    rows, periods = record["rows"], record["periods"]
+    display_metrics = [
+        DISPLAY_LABELS.get(row["metric"], row["metric"]) if row["label"] == row["metric"] else row["label"]
+        for row in rows
+    ]
+    display_periods = period_headers(periods)
+    wrapped = [textwrap.wrap(name, 30) for name in display_metrics]
+    row_heights = [27.4 + (len(lines) - 1) * 17 for lines in wrapped]
+    base_width, margin, header_height = 1100, 5, 50
+    base_height = 2 * margin + header_height + sum(row_heights)
+    metric_width, unit_width = 245, 85
+    data_left = margin + metric_width + unit_width
+    data_width = (base_width - margin - data_left) / len(periods)
+    centers = [data_left + data_width * (index + 0.5) for index in range(len(periods))]
+
     dpi = 160
-    fig = plt.figure(figsize=(width / dpi, round(width * base_height / base_width) / dpi), dpi=dpi, facecolor="white")
+    height = round(width * base_height / base_width)
+    fig = plt.figure(figsize=(width / dpi, height / dpi), dpi=dpi, facecolor="white")
     ax = fig.add_axes([0, 0, 1, 1])
     ax.set_xlim(0, base_width)
     ax.set_ylim(base_height, 0)
     ax.set_axis_off()
-    margin, metric_width, unit_width = 42, 465, 78
-    content_width = base_width - margin * 2
-    data_width = (content_width - metric_width - unit_width) / len(record["periods"])
-    scale = width / base_width * 72 / dpi
+    font_size = 13.2 * width / base_width * 72 / dpi
 
-    def label(x, y, value, size=18, color=BLACK, weight="normal", style="normal", align="left"):
-        ax.text(x, y, value, fontsize=size * scale, family="DejaVu Sans", color=color, weight=weight, style=style, ha=align, va="center", parse_math=False, linespacing=1.2)
+    def label(x, y, value, *, weight="normal", style="normal", align="center", color=NAVY):
+        ax.text(x, y, value, fontsize=font_size, family="DejaVu Sans", color=color,
+                weight=weight, style=style, ha=align, va="center", parse_math=False, linespacing=1.14)
 
-    y = 43
-    for line in title_lines:
-        label(margin, y, line, 26, BLUE, "bold")
-        y += 31
-    for line in subtitle_lines:
-        label(margin, y + 3, line, 15, "#526372")
-        y += 23
+    content_width = base_width - 2 * margin
+    header_y = margin + header_height / 2
+    ax.add_patch(Rectangle((margin, margin), content_width, header_height, facecolor=NAVY, linewidth=0))
+    unit_center = margin + metric_width + unit_width / 2
+    label(margin + metric_width / 2, header_y, "Metric", weight="bold", color="white")
+    label(unit_center, header_y, "Unit", weight="bold", color="white")
+    for center, period, header in zip(centers, periods, display_periods):
+        if period["kind"] == "estimate":
+            ax.add_patch(Rectangle((center - data_width / 2, margin), data_width, header_height,
+                                   facecolor=ESTIMATE_BLUE, linewidth=0))
+        label(center, header_y, header, weight="bold", color="white")
 
-    table_top = top
-    ax.add_patch(Rectangle((margin, table_top), content_width, header_height, facecolor=BLUE, linewidth=0))
-    label(margin + 16, table_top + header_height / 2, "Metric", 18, "white", "bold")
-    label(margin + metric_width + unit_width / 2, table_top + header_height / 2, "Unit", 16, "white", "bold", align="center")
-    for index, period in enumerate(record["periods"]):
-        center = margin + metric_width + unit_width + data_width * (index + 0.5)
-        lines = textwrap.wrap(period["label"], 15)
-        label(center, table_top + header_height / 2, "\n".join(lines), 16, "white", "bold", align="center")
+    y = margin + header_height
+    for row, lines, row_height in zip(rows, wrapped, row_heights):
+        principal = row["unit"] == "USDm"
+        if principal:
+            ax.add_patch(Rectangle((margin, y), content_width, row_height, facecolor=BAND, linewidth=0))
+        weight = "bold" if principal else "normal"
+        style = "italic" if row["unit"] in {"%", "x"} else "normal"
+        center_y = y + row_height / 2
+        label(margin + 3, center_y, "\n".join(lines), weight=weight, style=style, align="left")
+        label(unit_center, center_y, DISPLAY_UNITS[row["unit"]], weight=weight, style=style)
+        for center, period in zip(centers, periods):
+            value = row["values"].get(period["key"], MISSING)
+            label(center, center_y, format_value(value, row["unit"]), weight=weight, style=style)
+        y += row_height
 
-    y = table_top + header_height
-    for row, height in zip(record["rows"], row_heights):
-        is_supporting = row["unit"] in {"%", "x"}
-        for index, period in enumerate(record["periods"]):
-            if period["kind"] == "ttm":
-                x = margin + metric_width + unit_width + index * data_width
-                ax.add_patch(Rectangle((x, y), data_width, height, facecolor="#F0F6FA", linewidth=0))
-        center_y = y + height / 2
-        label(margin + 16, center_y, "\n".join(textwrap.wrap(row["label"], 34)), 17, weight="normal" if is_supporting else "bold", style="italic" if is_supporting else "normal")
-        label(margin + metric_width + unit_width / 2, center_y, row["unit"], 15, "#697784", align="center")
-        for index, period in enumerate(record["periods"]):
-            key = period["key"]
-            value = row["values"].get(key, MISSING)
-            kind = row["provenance"].get(key, {}).get("kind")
-            color = GREEN if kind == "sourced" and value != MISSING else BLACK if kind == "calculated" else "#82909B"
-            right = margin + metric_width + unit_width + data_width * (index + 1) - 14
-            label(right, center_y, format_value(value, row["unit"]), 17, color, weight="normal" if is_supporting else "bold", style="italic" if is_supporting else "normal", align="right")
-        y += height
-        ax.plot([margin, margin + content_width], [y, y], color="#DEE6EC", linewidth=0.65 * width / base_width)
-
-    label(margin + 2, y + 28, "USD millions except per-share figures. Parentheses indicate negative values.", 13, "#526372")
-    label(margin + 2, y + 51, "n.a. = unavailable   ·   n.m. = not meaningful", 13, "#526372")
-    label(margin + 2, y + 75, "Green: sourced inputs", 13, GREEN, "bold")
-    label(margin + 246, y + 75, "Black: checked calculations", 13, BLACK, "bold")
-    label(margin + 2, y + 99, "Source links and observation/formula records accompany this image; a citation is not independent verification.", 12, "#697784")
-    for index, line in enumerate(note_lines):
-        label(margin + 2, y + 126 + index * 20, line, 12, "#526372")
-
-    output_path = Path(output_path)
-    require(output_path.suffix.lower() == ".png", "Output must use the .png extension")
+    details = {
+        "metrics": [row["label"] for row in rows], "periods": [period["label"] for period in periods],
+        "display_metrics": display_metrics, "display_periods": display_periods,
+        "subtitle": record["subtitle"], "notes": record["notes"],
+    }
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    labels = {"metrics": [row["label"] for row in record["rows"]], "periods": [p["label"] for p in record["periods"]]}
-    fig.savefig(output_path, dpi=dpi, facecolor="white", metadata={"Title": record["title"], "Description": json.dumps(labels, ensure_ascii=False)})
+    fig.savefig(output_path, dpi=dpi, facecolor="white",
+                metadata={"Title": record["title"], "Description": json.dumps(details, ensure_ascii=False)})
     plt.close(fig)
-    return {"output": str(output_path.resolve()), "width": width, "height": round(width * base_height / base_width), **labels}
-
+    return {"output": str(output_path.resolve()), "width": width, "height": height, **details}
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)

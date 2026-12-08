@@ -18,6 +18,7 @@ PUBLIC_FILES = (
     *INSTRUCTIONS,
     "agents/openai.yaml",
     "assets/example-financial-summary.json",
+    "assets/synthetic-financial-summary.png",
     "requirements.txt",
     "scripts/render_financial_summary.py",
     "scripts/test_render_financial_summary.py",

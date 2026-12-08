@@ -8,19 +8,22 @@
       "key": "2023A",
       "label": "2023A",
       "kind": "actual",
-      "year": 2023
+      "year": 2023,
+      "period_end": "2023-12-31"
     },
     {
       "key": "2024A",
       "label": "2024A",
       "kind": "actual",
-      "year": 2024
+      "year": 2024,
+      "period_end": "2024-12-31"
     },
     {
       "key": "2025A",
       "label": "2025A",
       "kind": "actual",
-      "year": 2025
+      "year": 2025,
+      "period_end": "2025-12-31"
     },
     {
       "key": "TTM",
@@ -32,13 +35,15 @@
       "key": "2026E",
       "label": "2026E",
       "kind": "estimate",
-      "year": 2026
+      "year": 2026,
+      "period_end": "2026-12-31"
     },
     {
       "key": "2027E",
       "label": "2027E",
       "kind": "estimate",
-      "year": 2027
+      "year": 2027,
+      "period_end": "2027-12-31"
     }
   ],
   "rows": [
@@ -167,6 +172,130 @@
       }
     },
     {
+      "metric": "Gross profit",
+      "unit": "USDm",
+      "values": {
+        "2023A": 340,
+        "2024A": 420,
+        "2025A": 470,
+        "TTM": 510,
+        "2026E": 540,
+        "2027E": 600
+      },
+      "provenance": {
+        "2023A": {
+          "id": "gross-profit:2023A",
+          "kind": "sourced",
+          "source_id": "example-disclosure"
+        },
+        "2024A": {
+          "id": "gross-profit:2024A",
+          "kind": "sourced",
+          "source_id": "example-disclosure"
+        },
+        "2025A": {
+          "id": "gross-profit:2025A",
+          "kind": "sourced",
+          "source_id": "example-disclosure"
+        },
+        "TTM": {
+          "id": "gross-profit:TTM",
+          "kind": "sourced",
+          "source_id": "example-disclosure"
+        },
+        "2026E": {
+          "id": "gross-profit:2026E",
+          "kind": "sourced",
+          "source_id": "example-consensus"
+        },
+        "2027E": {
+          "id": "gross-profit:2027E",
+          "kind": "sourced",
+          "source_id": "example-consensus"
+        }
+      }
+    },
+    {
+      "metric": "Gross margin",
+      "unit": "%",
+      "values": {
+        "2023A": 0.34,
+        "2024A": 0.35,
+        "2025A": 0.3560606060606061,
+        "TTM": 0.3695652173913043,
+        "2026E": 0.3724137931034483,
+        "2027E": 0.375
+      },
+      "provenance": {
+        "2023A": {
+          "id": "gross-margin:2023A",
+          "kind": "calculated",
+          "formula": {
+            "op": "positive_ratio",
+            "inputs": [
+              "gross-profit:2023A",
+              "revenue:2023A"
+            ]
+          }
+        },
+        "2024A": {
+          "id": "gross-margin:2024A",
+          "kind": "calculated",
+          "formula": {
+            "op": "positive_ratio",
+            "inputs": [
+              "gross-profit:2024A",
+              "revenue:2024A"
+            ]
+          }
+        },
+        "2025A": {
+          "id": "gross-margin:2025A",
+          "kind": "calculated",
+          "formula": {
+            "op": "positive_ratio",
+            "inputs": [
+              "gross-profit:2025A",
+              "revenue:2025A"
+            ]
+          }
+        },
+        "TTM": {
+          "id": "gross-margin:TTM",
+          "kind": "calculated",
+          "formula": {
+            "op": "positive_ratio",
+            "inputs": [
+              "gross-profit:TTM",
+              "revenue:TTM"
+            ]
+          }
+        },
+        "2026E": {
+          "id": "gross-margin:2026E",
+          "kind": "calculated",
+          "formula": {
+            "op": "positive_ratio",
+            "inputs": [
+              "gross-profit:2026E",
+              "revenue:2026E"
+            ]
+          }
+        },
+        "2027E": {
+          "id": "gross-margin:2027E",
+          "kind": "calculated",
+          "formula": {
+            "op": "positive_ratio",
+            "inputs": [
+              "gross-profit:2027E",
+              "revenue:2027E"
+            ]
+          }
+        }
+      }
+    },
+    {
       "metric": "EBITDA",
       "unit": "USDm",
       "values": {
@@ -244,8 +373,291 @@
             ]
           }
         }
+      }
+    },
+    {
+      "metric": "EBITDA YoY",
+      "unit": "%",
+      "values": {
+        "2023A": 0.12359550561797761,
+        "2024A": 0.19999999999999996,
+        "2025A": 0.10000000000000009,
+        "TTM": 0.12195121951219523,
+        "2026E": 0.0984848484848484,
+        "2027E": 0.10344827586206895
       },
-      "label": "Calculated EBITDA"
+      "provenance": {
+        "2023A": {
+          "id": "ebitda-yoy:2023A",
+          "kind": "calculated",
+          "formula": {
+            "op": "growth",
+            "inputs": [
+              "ebitda:2023A",
+              "ebitda:2022A"
+            ]
+          }
+        },
+        "2024A": {
+          "id": "ebitda-yoy:2024A",
+          "kind": "calculated",
+          "formula": {
+            "op": "growth",
+            "inputs": [
+              "ebitda:2024A",
+              "ebitda:2023A"
+            ]
+          }
+        },
+        "2025A": {
+          "id": "ebitda-yoy:2025A",
+          "kind": "calculated",
+          "formula": {
+            "op": "growth",
+            "inputs": [
+              "ebitda:2025A",
+              "ebitda:2024A"
+            ]
+          }
+        },
+        "TTM": {
+          "id": "ebitda-yoy:TTM",
+          "kind": "calculated",
+          "formula": {
+            "op": "growth",
+            "inputs": [
+              "ebitda:TTM",
+              "ebitda:priorTTM"
+            ]
+          }
+        },
+        "2026E": {
+          "id": "ebitda-yoy:2026E",
+          "kind": "calculated",
+          "formula": {
+            "op": "growth",
+            "inputs": [
+              "ebitda:2026E",
+              "ebitda:2025A"
+            ]
+          }
+        },
+        "2027E": {
+          "id": "ebitda-yoy:2027E",
+          "kind": "calculated",
+          "formula": {
+            "op": "growth",
+            "inputs": [
+              "ebitda:2027E",
+              "ebitda:2026E"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "metric": "EBITDA margin",
+      "unit": "%",
+      "values": {
+        "2023A": 0.2,
+        "2024A": 0.2,
+        "2025A": 0.2,
+        "TTM": 0.2,
+        "2026E": 0.2,
+        "2027E": 0.2
+      },
+      "provenance": {
+        "2023A": {
+          "id": "ebitda-margin:2023A",
+          "kind": "calculated",
+          "formula": {
+            "op": "positive_ratio",
+            "inputs": [
+              "ebitda:2023A",
+              "revenue:2023A"
+            ]
+          }
+        },
+        "2024A": {
+          "id": "ebitda-margin:2024A",
+          "kind": "calculated",
+          "formula": {
+            "op": "positive_ratio",
+            "inputs": [
+              "ebitda:2024A",
+              "revenue:2024A"
+            ]
+          }
+        },
+        "2025A": {
+          "id": "ebitda-margin:2025A",
+          "kind": "calculated",
+          "formula": {
+            "op": "positive_ratio",
+            "inputs": [
+              "ebitda:2025A",
+              "revenue:2025A"
+            ]
+          }
+        },
+        "TTM": {
+          "id": "ebitda-margin:TTM",
+          "kind": "calculated",
+          "formula": {
+            "op": "positive_ratio",
+            "inputs": [
+              "ebitda:TTM",
+              "revenue:TTM"
+            ]
+          }
+        },
+        "2026E": {
+          "id": "ebitda-margin:2026E",
+          "kind": "calculated",
+          "formula": {
+            "op": "positive_ratio",
+            "inputs": [
+              "ebitda:2026E",
+              "revenue:2026E"
+            ]
+          }
+        },
+        "2027E": {
+          "id": "ebitda-margin:2027E",
+          "kind": "calculated",
+          "formula": {
+            "op": "positive_ratio",
+            "inputs": [
+              "ebitda:2027E",
+              "revenue:2027E"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "metric": "EBIT",
+      "unit": "USDm",
+      "values": {
+        "2023A": 160,
+        "2024A": 200,
+        "2025A": 224,
+        "TTM": 236,
+        "2026E": 250,
+        "2027E": 280
+      },
+      "provenance": {
+        "2023A": {
+          "id": "ebit:2023A",
+          "kind": "sourced",
+          "source_id": "example-disclosure"
+        },
+        "2024A": {
+          "id": "ebit:2024A",
+          "kind": "sourced",
+          "source_id": "example-disclosure"
+        },
+        "2025A": {
+          "id": "ebit:2025A",
+          "kind": "sourced",
+          "source_id": "example-disclosure"
+        },
+        "TTM": {
+          "id": "ebit:TTM",
+          "kind": "sourced",
+          "source_id": "example-disclosure"
+        },
+        "2026E": {
+          "id": "ebit:2026E",
+          "kind": "sourced",
+          "source_id": "example-consensus"
+        },
+        "2027E": {
+          "id": "ebit:2027E",
+          "kind": "sourced",
+          "source_id": "example-consensus"
+        }
+      }
+    },
+    {
+      "metric": "EBIT margin",
+      "unit": "%",
+      "values": {
+        "2023A": 0.16,
+        "2024A": 0.16666666666666666,
+        "2025A": 0.1696969696969697,
+        "TTM": 0.17101449275362318,
+        "2026E": 0.1724137931034483,
+        "2027E": 0.175
+      },
+      "provenance": {
+        "2023A": {
+          "id": "ebit-margin:2023A",
+          "kind": "calculated",
+          "formula": {
+            "op": "positive_ratio",
+            "inputs": [
+              "ebit:2023A",
+              "revenue:2023A"
+            ]
+          }
+        },
+        "2024A": {
+          "id": "ebit-margin:2024A",
+          "kind": "calculated",
+          "formula": {
+            "op": "positive_ratio",
+            "inputs": [
+              "ebit:2024A",
+              "revenue:2024A"
+            ]
+          }
+        },
+        "2025A": {
+          "id": "ebit-margin:2025A",
+          "kind": "calculated",
+          "formula": {
+            "op": "positive_ratio",
+            "inputs": [
+              "ebit:2025A",
+              "revenue:2025A"
+            ]
+          }
+        },
+        "TTM": {
+          "id": "ebit-margin:TTM",
+          "kind": "calculated",
+          "formula": {
+            "op": "positive_ratio",
+            "inputs": [
+              "ebit:TTM",
+              "revenue:TTM"
+            ]
+          }
+        },
+        "2026E": {
+          "id": "ebit-margin:2026E",
+          "kind": "calculated",
+          "formula": {
+            "op": "positive_ratio",
+            "inputs": [
+              "ebit:2026E",
+              "revenue:2026E"
+            ]
+          }
+        },
+        "2027E": {
+          "id": "ebit-margin:2027E",
+          "kind": "calculated",
+          "formula": {
+            "op": "positive_ratio",
+            "inputs": [
+              "ebit:2027E",
+              "revenue:2027E"
+            ]
+          }
+        }
+      }
     },
     {
       "metric": "Net income",
@@ -411,6 +823,64 @@
       }
     },
     {
+      "metric": "EPS YoY",
+      "unit": "%",
+      "values": {
+        "2023A": 0.19999999999999996,
+        "2024A": 0.11111111111111116,
+        "2025A": -1.2,
+        "TTM": 0.14285714285714302,
+        "2026E": null,
+        "2027E": null
+      },
+      "provenance": {
+        "2023A": {
+          "id": "diluted-eps-yoy:2023A",
+          "kind": "calculated",
+          "formula": {
+            "op": "growth",
+            "inputs": [
+              "diluted-eps:2023A",
+              "diluted-eps:2022A"
+            ]
+          }
+        },
+        "2024A": {
+          "id": "diluted-eps-yoy:2024A",
+          "kind": "calculated",
+          "formula": {
+            "op": "growth",
+            "inputs": [
+              "diluted-eps:2024A",
+              "diluted-eps:2023A"
+            ]
+          }
+        },
+        "2025A": {
+          "id": "diluted-eps-yoy:2025A",
+          "kind": "calculated",
+          "formula": {
+            "op": "growth",
+            "inputs": [
+              "diluted-eps:2025A",
+              "diluted-eps:2024A"
+            ]
+          }
+        },
+        "TTM": {
+          "id": "diluted-eps-yoy:TTM",
+          "kind": "calculated",
+          "formula": {
+            "op": "growth",
+            "inputs": [
+              "diluted-eps:TTM",
+              "diluted-eps:priorTTM"
+            ]
+          }
+        }
+      }
+    },
+    {
       "metric": "Net debt",
       "unit": "USDm",
       "values": {
@@ -424,35 +894,72 @@
       "provenance": {
         "2023A": {
           "id": "net-debt:2023A",
-          "kind": "sourced",
-          "source_id": "example-disclosure"
+          "kind": "calculated",
+          "formula": {
+            "op": "subtract",
+            "inputs": [
+              "borrowings:2023A",
+              "cash:2023A"
+            ]
+          }
         },
         "2024A": {
           "id": "net-debt:2024A",
-          "kind": "sourced",
-          "source_id": "example-disclosure"
+          "kind": "calculated",
+          "formula": {
+            "op": "subtract",
+            "inputs": [
+              "borrowings:2024A",
+              "cash:2024A"
+            ]
+          }
         },
         "2025A": {
           "id": "net-debt:2025A",
-          "kind": "sourced",
-          "source_id": "example-disclosure"
+          "kind": "calculated",
+          "formula": {
+            "op": "subtract",
+            "inputs": [
+              "borrowings:2025A",
+              "cash:2025A"
+            ]
+          }
         },
         "TTM": {
           "id": "net-debt:TTM",
-          "kind": "sourced",
-          "source_id": "example-disclosure"
+          "kind": "calculated",
+          "formula": {
+            "op": "subtract",
+            "inputs": [
+              "borrowings:TTM",
+              "cash:TTM"
+            ]
+          }
         },
         "2026E": {
           "id": "net-debt:2026E",
-          "kind": "sourced",
-          "source_id": "example-consensus"
+          "kind": "calculated",
+          "formula": {
+            "op": "subtract",
+            "inputs": [
+              "borrowings:2026E",
+              "cash:2026E"
+            ]
+          }
         },
         "2027E": {
           "id": "net-debt:2027E",
-          "kind": "sourced",
-          "source_id": "example-consensus"
+          "kind": "calculated",
+          "formula": {
+            "op": "subtract",
+            "inputs": [
+              "borrowings:2027E",
+              "cash:2027E"
+            ]
+          }
         }
-      }
+      },
+      "label": "Adjusted Net Debt"
     },
     {
       "metric": "Net debt / EBITDA",
@@ -576,8 +1083,7 @@
           "kind": "sourced",
           "source_id": "example-consensus"
         }
-      },
-      "label": "Capex: cash PP&E spend"
+      }
     },
     {
       "metric": "Capex YoY",
@@ -753,36 +1259,71 @@
       "provenance": {
         "2023A": {
           "id": "free-cash-flow:2023A",
-          "kind": "sourced",
-          "source_id": "example-disclosure"
+          "kind": "calculated",
+          "formula": {
+            "op": "subtract",
+            "inputs": [
+              "cfo:2023A",
+              "capex:2023A"
+            ]
+          }
         },
         "2024A": {
           "id": "free-cash-flow:2024A",
-          "kind": "sourced",
-          "source_id": "example-disclosure"
+          "kind": "calculated",
+          "formula": {
+            "op": "subtract",
+            "inputs": [
+              "cfo:2024A",
+              "capex:2024A"
+            ]
+          }
         },
         "2025A": {
           "id": "free-cash-flow:2025A",
-          "kind": "sourced",
-          "source_id": "example-disclosure"
+          "kind": "calculated",
+          "formula": {
+            "op": "subtract",
+            "inputs": [
+              "cfo:2025A",
+              "capex:2025A"
+            ]
+          }
         },
         "TTM": {
           "id": "free-cash-flow:TTM",
-          "kind": "sourced",
-          "source_id": "example-disclosure"
+          "kind": "calculated",
+          "formula": {
+            "op": "subtract",
+            "inputs": [
+              "cfo:TTM",
+              "capex:TTM"
+            ]
+          }
         },
         "2026E": {
           "id": "free-cash-flow:2026E",
-          "kind": "sourced",
-          "source_id": "example-consensus"
+          "kind": "calculated",
+          "formula": {
+            "op": "subtract",
+            "inputs": [
+              "cfo:2026E",
+              "capex:2026E"
+            ]
+          }
         },
         "2027E": {
           "id": "free-cash-flow:2027E",
-          "kind": "sourced",
-          "source_id": "example-consensus"
+          "kind": "calculated",
+          "formula": {
+            "op": "subtract",
+            "inputs": [
+              "cfo:2027E",
+              "capex:2027E"
+            ]
+          }
         }
-      },
-      "label": "Free cash flow: CFO less PP&E"
+      }
     },
     {
       "metric": "FCF / EBITDA",
@@ -1231,28 +1772,12 @@
   ],
   "observations": [
     {
-      "id": "ebit:2023A",
-      "value": 160,
-      "unit": "USDm",
-      "source_id": "example-disclosure",
-      "metric": "EBIT",
-      "period": "2023A"
-    },
-    {
       "id": "da:2023A",
       "value": 40,
       "unit": "USDm",
       "source_id": "example-disclosure",
       "metric": "D&A",
       "period": "2023A"
-    },
-    {
-      "id": "ebit:2024A",
-      "value": 200,
-      "unit": "USDm",
-      "source_id": "example-disclosure",
-      "metric": "EBIT",
-      "period": "2024A"
     },
     {
       "id": "da:2024A",
@@ -1263,28 +1788,12 @@
       "period": "2024A"
     },
     {
-      "id": "ebit:2025A",
-      "value": 224,
-      "unit": "USDm",
-      "source_id": "example-disclosure",
-      "metric": "EBIT",
-      "period": "2025A"
-    },
-    {
       "id": "da:2025A",
       "value": 40,
       "unit": "USDm",
       "source_id": "example-disclosure",
       "metric": "D&A",
       "period": "2025A"
-    },
-    {
-      "id": "ebit:TTM",
-      "value": 236,
-      "unit": "USDm",
-      "source_id": "example-disclosure",
-      "metric": "EBIT",
-      "period": "TTM"
     },
     {
       "id": "da:TTM",
@@ -1295,28 +1804,12 @@
       "period": "TTM"
     },
     {
-      "id": "ebit:2026E",
-      "value": 250,
-      "unit": "USDm",
-      "source_id": "example-consensus",
-      "metric": "EBIT",
-      "period": "2026E"
-    },
-    {
       "id": "da:2026E",
       "value": 40,
       "unit": "USDm",
       "source_id": "example-consensus",
       "metric": "D&A",
       "period": "2026E"
-    },
-    {
-      "id": "ebit:2027E",
-      "value": 280,
-      "unit": "USDm",
-      "source_id": "example-consensus",
-      "metric": "EBIT",
-      "period": "2027E"
     },
     {
       "id": "da:2027E",
@@ -1357,6 +1850,182 @@
       "source_id": "example-disclosure",
       "metric": "Capex",
       "period": "priorTTM"
+    },
+    {
+      "id": "cfo:2023A",
+      "value": 170,
+      "unit": "USDm",
+      "source_id": "example-disclosure",
+      "metric": "CFO",
+      "period": "2023A"
+    },
+    {
+      "id": "borrowings:2023A",
+      "value": 400,
+      "unit": "USDm",
+      "source_id": "example-disclosure",
+      "metric": "Borrowings including lease liabilities",
+      "period": "2023A"
+    },
+    {
+      "id": "cash:2023A",
+      "value": 300,
+      "unit": "USDm",
+      "source_id": "example-disclosure",
+      "metric": "Unrestricted cash and equivalents",
+      "period": "2023A"
+    },
+    {
+      "id": "cfo:2024A",
+      "value": 200,
+      "unit": "USDm",
+      "source_id": "example-disclosure",
+      "metric": "CFO",
+      "period": "2024A"
+    },
+    {
+      "id": "borrowings:2024A",
+      "value": 420,
+      "unit": "USDm",
+      "source_id": "example-disclosure",
+      "metric": "Borrowings including lease liabilities",
+      "period": "2024A"
+    },
+    {
+      "id": "cash:2024A",
+      "value": 420,
+      "unit": "USDm",
+      "source_id": "example-disclosure",
+      "metric": "Unrestricted cash and equivalents",
+      "period": "2024A"
+    },
+    {
+      "id": "cfo:2025A",
+      "value": 55,
+      "unit": "USDm",
+      "source_id": "example-disclosure",
+      "metric": "CFO",
+      "period": "2025A"
+    },
+    {
+      "id": "borrowings:2025A",
+      "value": 430,
+      "unit": "USDm",
+      "source_id": "example-disclosure",
+      "metric": "Borrowings including lease liabilities",
+      "period": "2025A"
+    },
+    {
+      "id": "cash:2025A",
+      "value": 460,
+      "unit": "USDm",
+      "source_id": "example-disclosure",
+      "metric": "Unrestricted cash and equivalents",
+      "period": "2025A"
+    },
+    {
+      "id": "cfo:TTM",
+      "value": 235,
+      "unit": "USDm",
+      "source_id": "example-disclosure",
+      "metric": "CFO",
+      "period": "TTM"
+    },
+    {
+      "id": "borrowings:TTM",
+      "value": 450,
+      "unit": "USDm",
+      "source_id": "example-disclosure",
+      "metric": "Borrowings including lease liabilities",
+      "period": "TTM"
+    },
+    {
+      "id": "cash:TTM",
+      "value": 500,
+      "unit": "USDm",
+      "source_id": "example-disclosure",
+      "metric": "Unrestricted cash and equivalents",
+      "period": "TTM"
+    },
+    {
+      "id": "cfo:2026E",
+      "value": 265,
+      "unit": "USDm",
+      "source_id": "example-consensus",
+      "metric": "CFO",
+      "period": "2026E"
+    },
+    {
+      "id": "borrowings:2026E",
+      "value": 470,
+      "unit": "USDm",
+      "source_id": "example-consensus",
+      "metric": "Borrowings including lease liabilities",
+      "period": "2026E"
+    },
+    {
+      "id": "cash:2026E",
+      "value": 545,
+      "unit": "USDm",
+      "source_id": "example-consensus",
+      "metric": "Unrestricted cash and equivalents",
+      "period": "2026E"
+    },
+    {
+      "id": "cfo:2027E",
+      "value": 300,
+      "unit": "USDm",
+      "source_id": "example-consensus",
+      "metric": "CFO",
+      "period": "2027E"
+    },
+    {
+      "id": "borrowings:2027E",
+      "value": 500,
+      "unit": "USDm",
+      "source_id": "example-consensus",
+      "metric": "Borrowings including lease liabilities",
+      "period": "2027E"
+    },
+    {
+      "id": "cash:2027E",
+      "value": 600,
+      "unit": "USDm",
+      "source_id": "example-consensus",
+      "metric": "Unrestricted cash and equivalents",
+      "period": "2027E"
+    },
+    {
+      "id": "ebitda:2022A",
+      "value": 178,
+      "unit": "USDm",
+      "source_id": "example-disclosure",
+      "metric": "EBITDA",
+      "period": "2022A"
+    },
+    {
+      "id": "ebitda:priorTTM",
+      "value": 246,
+      "unit": "USDm",
+      "source_id": "example-disclosure",
+      "metric": "EBITDA",
+      "period": "priorTTM"
+    },
+    {
+      "id": "diluted-eps:2022A",
+      "value": 0.75,
+      "unit": "USD",
+      "source_id": "example-disclosure",
+      "metric": "Diluted EPS",
+      "period": "2022A"
+    },
+    {
+      "id": "diluted-eps:priorTTM",
+      "value": 0.7,
+      "unit": "USD",
+      "source_id": "example-disclosure",
+      "metric": "Diluted EPS",
+      "period": "priorTTM"
     }
   ],
   "sources": [
@@ -1372,8 +2041,9 @@
     }
   ],
   "notes": [
-    "EXAMPLE TEST DATA ONLY. All amounts and sources are fictional; no issuer, portfolio, or provider data is included.",
-    "EBITDA equals same-period EBIT plus D&A. Capex is a positive PP&E cash-spend measure; FCF equals operating cash flow less that capex.",
-    "Illustrative current equity value of USD 1,400m is reused for TTM and estimates; EV adds each period's synthetic net debt. No forecasts are inferred."
+    "EXAMPLE TEST DATA ONLY. All figures, periods and source records are synthetic.",
+    "EBITDA equals EBIT plus D&A. Free cash flow equals operating cash flow minus cash purchases of PP&E, shown as positive CapEx.",
+    "Adjusted Net Debt comprises borrowings including leases less unrestricted cash and equivalents. Other EV adjustments are zero in this example.",
+    "Illustrative current equity value of USD 1,400m is reused for TTM and estimates. EV adds each period's synthetic adjusted net debt."
   ]
 }

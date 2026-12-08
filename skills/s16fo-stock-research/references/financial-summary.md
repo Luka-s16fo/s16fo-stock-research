@@ -1,40 +1,51 @@
-## Financial summary contract
+## Financial summary
 
-Present this summary as a high-quality image in the report, generated deterministically from accepted structured data. Keep formulas, source observations and provenance in the machine-checkable research record; do not author a spreadsheet. Put real clickable source links in a separate text note immediately below the image. Inspect rendered values against the record. For full image/period/calculation requirements, consult section 9 and the machine-checkable record contract in [research-contract.md](research-contract.md).
+Use one compact table for the financial summary. Build the image, accessible text and research record from the same unrounded values. Place the issuer name and cutoff in the caption and the definition notes and clickable sources below the table. For a standalone request, return the table with those notes. A text-only chat can deliver it as a Markdown table with the same columns, row order, units and precision. Mark figures provisional when their evidence or calculation is incomplete.
 
-When local code execution is available, [financial-input.md](financial-input.md) documents the packaged deterministic renderer, schema and commands. Its arithmetic checks supplement source verification and independent review; they do not replace them.
+### Columns and dates
 
-Use the reference structure:
+Use the [rendered synthetic example](../assets/synthetic-financial-summary.png) to check the layout. Source every figure for the selected issuer and cutoff independently.
 
-**Metric | Unit | 2023A | 2024A | 2025A | TTM Sep26 | 2026E | 2027E**
+Start with **Metric** and **Unit**, then **FY-3A**, **FY-2A**, **FY-1A**, **TTM**, **FY+1E** and **FY+2E**. For each period, put the issuer’s period-end month and four-digit year on a second header line, for example `FY-1A` above `Mar 2026`. In plain text, the date can follow the tag in the same cell. Roll the dates with the issuer’s fiscal calendar and the cutoff. FY-1A is the latest fully reported fiscal year. FY+1E is the first fiscal year still under estimate. TTM ends on the most recent verified trailing-period date. Retain the preceding annual and TTM periods in the calculation record for growth.
 
-Roll these example years with the issuer's fiscal calendar and the research cutoff. `A` means fully reported actual; `E` means an estimate for a fiscal year not fully reported. The first forecast is the first fiscal year lacking a complete actual result. Prior TTM belongs in the calculation bridge for growth, not an extra default main-table column.
+### Rows in display order
 
-| Order | Metric | Unit |
-|---:|---|---|
-| 1 | Revenue | USDm |
-| 2 | Revenue YoY | % |
-| 3 | Calculated EBITDA | USDm |
-| 4 | Net income | USDm |
-| 5 | Net margin | % |
-| 6 | Diluted EPS | USD |
-| 7 | Net debt | USDm |
-| 8 | Net debt / EBITDA | x |
-| 9 | Capex: investing PP&E | USDm |
-| 10 | Capex YoY | % |
-| 11 | Capex / revenue | % |
-| 12 | Free cash flow | USDm |
-| 13 | FCF / EBITDA | % |
-| 14 | Market capitalization | USDm |
-| 15 | Enterprise value | USDm |
-| 16 | EV / revenue | x |
-| 17 | EV / EBITDA | x |
-| 18 | P/E | x |
+| Metric | Unit | Meaning |
+| --- | --- | --- |
+| Revenue | USD m | Consolidated revenue. |
+| YoY | % | Revenue growth against the comparable prior period. |
+| Gross Profit | USD m | Revenue less cost of revenue on the disclosed basis. |
+| Gross Margin | % | Gross profit divided by revenue. |
+| EBITDA | USD m | Identify the reported basis or reconcile EBIT plus depreciation and amortization. |
+| YoY | % | Growth in EBITDA on the same basis. |
+| EBITDA Margin | % | EBITDA divided by revenue. |
+| EBIT | USD m | Earnings before interest and taxes on a reconciled operating basis. |
+| EBIT Margin | % | EBIT divided by revenue. |
+| Net Income | USD m | Earnings attributable to common or parent shareholders. |
+| Net Margin | % | The displayed net income divided by revenue. |
+| Diluted EPS | USD/share | Show reported or explicitly labeled adjusted diluted EPS on a comparable basis. |
+| EPS YoY | % | Growth in the displayed diluted EPS. |
+| Net Debt | USD m | Defined debt and debt-like claims less eligible cash at the balance date. Use **Adjusted Net Debt** when the adjustments are documented. |
+| Net Debt/EBITDA | x | Displayed net debt divided by matching EBITDA. |
+| Capex | USD m | Cash capital expenditures expressed as a positive outlay or a verified zero. |
+| Capex YoY | % | Growth in comparable cash capital expenditures. |
+| Capex/Revenue | % | Displayed Capex divided by revenue. |
+| FCF | USD m | Signed cash flow from operating activities (CFO) less the displayed cash Capex. |
+| FCF/EBITDA | % | FCF divided by matching EBITDA. |
+| Market Cap | USD m | Equity value at the applicable valuation date. |
+| EV | USD m | Equity value plus reconciled net debt and other relevant claims. |
+| EV/Revenue | x | EV divided by matching-period revenue. |
+| EV/EBITDA | x | EV divided by matching EBITDA. |
+| P/E | x | Equity value divided by common or parent-attributable earnings. |
 
-Use these rows when supported and economically appropriate. Preserve an accurate label when the source definition differs. "Calculated EBITDA" requires a reconciled EBIT-plus-depreciation/amortization bridge. Parent/common net income must match the earnings used in P/E. Reported diluted EPS cannot silently become adjusted forecast EPS. PP&E means property, plant and equipment; if cash spending includes intangibles or other assets, use an accurately broader capex label and a consistent FCF calculation.
+For each actual, TTM or forecast period, calculate **FCF = CFO − CapEx** from same-period, same-currency inputs on the same consolidation basis. When cash purchases are shown as a negative investing flow, convert that outflow once to the positive amount used in the Capex row. Keep the sign of CFO. Exclude acquisitions and noncash asset additions. State whether cash purchases include intangibles. Keep CFO and the Capex reconciliation in the research record. A vendor’s adjusted FCF or FCFF belongs in a separately identified reconciliation. If either required input is unavailable, mark FCF unavailable for that period.
 
-**Periods and valuation.** Historical market capitalization uses historical fiscal-year-end prices and shares; historical EV uses the corresponding capital structure. TTM valuation uses frozen current equity value and the latest disclosed balance sheet. Forecast market capitalization remains current equity value. Forecast EV uses current equity value plus forecast net debt and other supported forecast claims. Label this convention: it is a modeled EV at today's equity price, not a future share-price forecast. Do not replace unknown forecast balances with current balances silently. Net debt is a dated snapshot, never a sum of quarterly balances.
+Growth uses the prior comparable fiscal year, or prior TTM for the TTM column. The first forecast compares with the last annual actual. Show a valid negative FCF/positive EBITDA or net cash/positive EBITDA in parentheses. Use `n.m.` for an economically undefined comparison with known inputs and `n.a.` for a missing input. Omit entirely unsupported rows or columns. Keep remaining rows in order. Explain material changes of basis or sector-specific substitutions below the table.
 
-**Ratios.** Use comparable fiscal periods and consistent definitions. Calculate TTM YoY against prior TTM, and forecast YoY against the previous full-year actual or estimate. P/E with nonpositive earnings and EV/EBITDA with nonpositive EBITDA are `n.m.`. Negative net debt with positive EBITDA and negative FCF with positive EBITDA remain valid negative ratios. If the inputs cannot be verified, the issue is unavailable data (`n.a.`), not economic non-meaningfulness.
+### Presentation
 
-**Presentation.** Match the reference's blue header and white bold labels, separate Metric/Unit columns, right-aligned numbers, bold principal rows, italic supporting growth/margin/multiple rows, light rules and parentheses for negatives. Directly sourced observations and unchanged values linked from accepted input records are green; calculated values are black. The color shows provenance, not whether a result is favorable. Use sensible whole-million financial totals, two-decimal EPS and one-decimal percentages/multiples. Markdown embeds the accepted image and keeps its source links in a separate real-text note. The research record preserves accessible data, structure and hierarchy. Do not append a meaningless Total row.
+Use a dark navy header through TTM and a lighter blue header for estimates. Set header text in bold white. Left-align metric names in the body and center the unit and period values. Set principal rows in bold on pale gray bands, with dark text throughout. Keep Diluted EPS on white in regular type. Set growth, margin and multiple rows in italics on white. Use compact spacing without vertical gridlines or blank divider rows.
+
+Format USD millions as whole numbers with thousands separators, EPS to two decimals, percentages to one decimal and multiples to one decimal followed by `x`. Put negative values in parentheses. Retain additional precision only where rounding obscures meaningful small values. Cite the scope of EPS, cash Capex and FCF in the real-text notes below the table. Record provenance per cell in the research record.
+
+Historical market cap and EV use the fiscal year-end share price, share count and capital structure. TTM and forecast market cap use the frozen current equity value. Forecast EV combines that equity value with the supported forecast capital structure. See [the research contract](research-contract.md) for valuation dates and coverage, and [the renderer input guide](financial-input.md) for the JSON schema.

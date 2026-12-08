@@ -1,6 +1,6 @@
 ---
 name: s16fo-stock-research
-description: Research listed companies with the S16FO workflow. Use for evidence-backed equity reports, financial summaries, targeted research updates, and edits to the six research roles.
+description: Research listed companies with the S16FO workflow. Use for equity reports, standalone financial tables, targeted research updates, and edits to the six research roles.
 ---
 
 # S16FO Stock Research
@@ -9,6 +9,7 @@ Use the S16FO v3.3 workflow for company-level equity research. Follow the user's
 
 ## Load only the relevant guidance
 
+- **Financial table only:** for a request such as “Show the financial table for this company,” use the [financial summary template](references/financial-summary.md). Establish the issuer, fiscal calendar and cutoff, verify the inputs and formulas, then return the table and its definition and source notes. Use a PNG if rendering is available or a Markdown table in a text-only chat. This completes a table-only request when the data and checks support it. Apply the full-report stages below when the user asks for a report.
 - **New report or full refresh:** read [research-contract.md](references/research-contract.md), then [shared.md](references/shared.md) and [R0](references/roles/R0.md). Read the other assignments only when dispatching or performing those responsibilities.
 - **Financial extraction, calculations, image or numerical check:** also read [financial-summary.md](references/financial-summary.md) and [R1](references/roles/R1.md) or [R4](references/roles/R4.md).
 - **Render an accepted financial summary:** read [financial-input.md](references/financial-input.md), then use the local [render_financial_summary.py](scripts/render_financial_summary.py) when code execution is available. Inspect its image and normalized record; arithmetic validation does not verify the source documents.
@@ -28,7 +29,7 @@ Check whether current-source access, calculations, file/image rendering and actu
 
 Use available tools without assuming tool names. A capability gap must narrow the deliverable or conclusion and be stated briefly; never invent current data, a completed check, a source, an image or a downloadable file. A clearly labeled provisional evidence note is valid partial work, with missing artifacts/provenance stated; it is not a completed S16FO report.
 
-In a chat without browsing, work from dated filings, price data and other evidence the user supplies. Identify the specific missing source before making a claim that depends on it. If image rendering is unavailable, show the verified financial rows and their source links as a provisional table. For a text-only response, the research record can be an inline JSON block.
+In a chat without browsing, work from dated filings, price data and other evidence the user supplies. Identify the specific missing source before making a claim that depends on it. When working in text, preserve the template’s period headers, row order, units and precision, with source notes below the table. Mark unverified data as provisional. A research record can be an inline JSON block.
 
 ## Produce and review the research
 
@@ -36,7 +37,7 @@ R0 owns one coherent report; R1 owns one canonical financial calculation record.
 
 Write investment content, prompts, labels, filenames and delivery summaries in English; display money in USD with the conversion method/date. Technical coordination may follow the user's language. Use descriptive clickable links to verified English-language evidence at each material claim or immediately below the supported table/image. Distinguish facts, management statements, external forecasts, calculations and judgment.
 
-Deliver the report with a **high-quality financial-summary image**, a stock/benchmark chart when supported, and a machine-checkable research record containing inputs, formulas, provenance and review outcomes. Keep real clickable source notes separately below the image. Render financial numbers deterministically from accepted data; do not generate them with an image model. Do not author Excel/workbooks or use a hidden spreadsheet intermediate.
+Deliver the report with a **high-quality financial-summary image**, a stock/benchmark chart when supported, and a machine-checkable research record containing inputs, formulas, provenance and review outcomes. Follow the [financial summary template](references/financial-summary.md) for column dates, row order, units and styling. Calculate **FCF = CFO − CapEx** using signed operating cash flow and the displayed positive cash outlay for the same period. Keep real clickable source notes separately below the image. Render financial numbers deterministically from accepted data. Do not author Excel/workbooks or use a hidden spreadsheet intermediate.
 
 Freeze the actual report, data and image versions before review. Return material findings to their authors and recheck affected dependencies. A review pass covers its frozen target only; changing data, text or image bytes invalidates affected passes. Inspect the rendered deliverables and exact final delivery message before release. In one-assistant mode, call these self-checks and retain the independence limitation.
 

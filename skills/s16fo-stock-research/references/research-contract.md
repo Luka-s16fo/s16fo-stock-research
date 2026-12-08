@@ -191,40 +191,9 @@ If there are no verified qualifying transactions or disclosure coverage is incom
 
 9. FINANCIAL SUMMARY: REFERENCE FORMAT
 
-The financial-summary layout is fully specified below; no separate reference image is required. Sample fiscal years are illustrative and must roll with the report date. Isolated n.a./n.m. markers are permitted within useful populated tables, while entirely empty tables, rows and columns remain prohibited. Show the Financial summary as a high-quality image in the report body. Preserve exact rows, columns, values, statuses, formulas, display precision and source mappings in the machine-checkable research record; render the image from accepted data.
+Use the [financial summary template](financial-summary.md) for the exact 25 display rows, units and visual hierarchy. Show **Metric | Unit | FY-3A | FY-2A | FY-1A | TTM | FY+1E | FY+2E**, with each verified fiscal or trailing period end on the second header line in Mon YYYY format. FY-1A is the latest fully reported fiscal year, and FY+1E is the first fiscal year without a complete actual result. Use the issuer’s fiscal calendar and the research cutoff. TTM may overlap the first estimate. Keep prior TTM in the supporting growth calculation.
 
-Column structure:
-Metric | Unit | FY-3A | FY-2A | FY-1A | TTM [month/year] | FY0E | FY+1E
-
-For a calendar-year company with FY2025 as its latest fully reported year and September 2026 as its latest interim end, the labels are:
-Metric | Unit | 2023A | 2024A | 2025A | TTM Sep26 | 2026E | 2027E
-
-A means a fully reported actual fiscal year. E means an estimate for a fiscal year not yet fully reported. Resolve actual calendar/fiscal year labels from the issuer's reporting calendar; do not hard-code the example years. The first forecast is the first fiscal year without a complete actual result. A TTM column can overlap the current estimated fiscal year but is not that full-year estimate. Keep prior TTM as a supporting calculation period in the research record for TTM growth, not an additional default display column.
-
-Use this row order, retaining supported and economically meaningful rows:
-
-| Metric | Unit | Definition |
-|---|---|---|
-| Revenue | USDm | Consolidated revenue. |
-| Revenue YoY | % | Comparable fiscal-year growth; TTM against the TTM ending one year earlier. |
-| Calculated EBITDA | USDm | Reconciled EBIT plus matched depreciation and amortization. |
-| Net income | USDm | Earnings attributable to common/parent shareholders. |
-| Net margin | % | The displayed net income divided by revenue. |
-| Diluted EPS | USD | Comparable diluted earnings per share, on a stated reported or adjusted basis. |
-| Net debt | USDm | Defined debt and debt-like claims less eligible cash; net cash is negative. |
-| Net debt / EBITDA | x | A dated net-debt snapshot divided by matching period EBITDA. |
-| Capex: investing PP&E | USDm | Cash spent on property, plant and equipment, where separately disclosed. |
-| Capex YoY | % | Comparable fiscal-year growth; TTM against prior TTM. |
-| Capex / revenue | % | Displayed capex divided by revenue for the same period. |
-| Free cash flow | USDm | Operating cash flow less the defined cash capex. |
-| FCF / EBITDA | % | FCF divided by matching, consistently defined EBITDA. |
-| Market capitalization | USDm | Equity value on the valuation date specified below. |
-| Enterprise value | USDm | Equity value plus reconciled net debt and other relevant claims. |
-| EV / revenue | x | Enterprise value divided by matching-period revenue. |
-| EV / EBITDA | x | Enterprise value divided by matching, consistently defined EBITDA. |
-| P/E | x | Relevant equity value divided by common/parent-attributable net income. |
-
-The core rows follow the reference. Add other rows, such as gross margin or operating cash flow, only when material to the company's economics; place detailed bridges and reconciliations in the research record or the subsequent financial-explanation section. For sectors where a metric is inappropriate, use an explained sector-specific replacement rather than force EBITDA or EV into an unsuitable business model.
+Keep the operating rows in the template sequence, including gross profit and gross margin, EBITDA and its growth and margin, EBIT and its margin, and diluted EPS and its growth. Retain the subsequent net debt, Capex, FCF and valuation groups. Calculate each subtotal and ratio on a consistent basis. Use an explained sector-specific substitute only when a metric does not fit the issuer, and document material differences in the financial notes. Preserve rows, periods, units, precision, formula dependencies and source mappings in the machine-checkable record.
 
 Valuation-date convention:
 - Historical actual-year market capitalization uses the fiscal-year-end closing price and shares outstanding at that date. Historical EV adds the corresponding year-end balance-sheet claims. Historical multiples therefore describe the historical valuation, not today's price applied to old earnings.
@@ -236,8 +205,8 @@ Valuation-date convention:
 Accounting and calculation rules:
 - Label EBITDA "Calculated EBITDA" only when it is actually calculated and reconciled. For issuer-reported or adjusted EBITDA, use the corresponding accurate label and definition. Do not treat a statutory operating-profit subtotal containing finance and investment items as conventional EBIT without reconciliation.
 - Net debt must identify cash eligibility, debt, leases and other material debt-like claims. Account for noncontrolling or preferred claims and subsidiary repurchase obligations without double counting the same claim in net debt and EV.
-- Cash capex excludes noncash additions. If only combined purchases of fixed assets, intangibles and other long-term assets are disclosed, use an accurate broader row label; do not label that aggregate as PP&E alone. FCF must use the capex definition stated in the table. Acquisition spending and financing flows remain separate.
-- A vendor's FCFF or adjusted FCF is not automatically conventional operating cash flow less cash capex. Reconcile the definition before including it.
+- For every actual, TTM and estimate column, calculate FCF = CFO − CapEx. Use signed cash flow from operating activities and the positive cash outlay in that column’s Capex row, both in USD millions for the same period and consolidation scope. Convert negative investing-statement purchases to a positive outlay once. Exclude noncash additions and acquisition payments, and disclose the scope of any cash purchases of intangibles. Keep the CFO and Capex input IDs with the formula and leave FCF unavailable wherever either input is missing.
+- Preserve a vendor’s adjusted FCF or FCFF as a separate comparison if relevant. Reconcile to the calculated FCF in the table.
 - TTM flows equal the latest full year plus current year-to-date less the comparable prior year-to-date, or four comparable quarters. TTM YoY requires the TTM ending exactly one year earlier.
 - For the first displayed historical year, obtain the preceding year's input for YoY calculations even though it is not a displayed column. Forecast YoY uses the immediately preceding full-year actual or estimate, not the latest TTM.
 - Do not add separately weighted YTD EPS to manufacture TTM diluted EPS. Reconcile share changes, dilution, splits and the reported/adjusted basis. Do not mix reported historical EPS with adjusted consensus EPS under an unlabeled common row.
@@ -249,16 +218,12 @@ Prefer the combined eight-column table when the accounting basis and coverage ma
 
 First seek a valid comparable-period fallback without placing a shorter period under a misleading annual or TTM header. Omit a row or column that contains no useful supported values. If missing cells dominate a block or reported/adjusted accounting bases cannot be reconciled, use the fewest aligned actual/TTM or forecast panels under the same Financial summary heading. Preserve Metric, Unit, period labels and the reference row hierarchy. Do not discard useful supported history merely because forecasts are unavailable, and do not fragment a coherent table just to avoid an isolated n.a./n.m. cell. Explain material unavailable or non-meaningful cells briefly below the table. Do not use a missing marker where compatible source inputs permit a calculation.
 
-Visual specification for the financial-summary image and report exports:
-- Dark blue header, approximately #245F87, with white bold column labels.
-- Separate Metric and Unit columns. Suggested widths: Metric 23%, Unit 7%, with the remaining 70% shared by the six period columns. Adjust widths for legibility while preserving the layout.
-- Left-align metric labels, center units, right-align numeric values; keep units out of the numeric cells.
-- Bold principal financial rows and italicize supporting growth, margin and multiple rows. Use subtle horizontal rules and a clean white background; avoid heavy grids or empty spacer rows inside the table.
-- Use green, approximately #008000, for directly sourced observations or unchanged values linked from accepted input records, and black for calculated values. Color identifies data provenance, not good or bad performance; negative sourced values can also be green. Preserve an explicit provenance field in the research record. Source corrections create versioned input records; they do not edit pixels.
-- Use parentheses for negative monetary amounts, percentages and valid negative multiples. Preserve real zeroes as zeroes. Show USDm at sensible whole-million precision, EPS normally to two decimals, growth/margins to one decimal and multiples to one decimal with x. Increase precision only when necessary for a small company or a reconciliation.
-- Make the current TTM column easy to locate with a light background or a restrained boundary. Keep the main table readable and, where practical, intact on one landscape or suitably sized page. Do not shrink type to make an unreadable table fit.
-- Markdown must embed the same accepted financial-summary image with useful alt text, followed by a real-text source note containing clickable descriptive links. Preserve the same column order, Unit column, row order, period labels, hierarchy and precision across the image and exports. Do not replace the required image with a Markdown grid. Keep an accessible structured/text representation in the research record or an accessible report attachment.
-- Place concise descriptive source hyperlinks in a real-text note separately below the image. Keep the full input, formula and source ledger in the research record, rather than a bulky URL column in the Financial summary.
+Visual specification for the financial-summary image and report exports
+
+- Follow the [financial summary template](financial-summary.md). Use dark navy across Metric, Unit, actuals and TTM, lighter blue across estimates, and white bold header text. Put metric labels at the left and center units and data within their columns.
+- Use compact pale gray bands with bold type for principal rows. Keep diluted EPS in regular type and supporting ratios, growth rates and multiples in italics on white. Use dark text for sourced and calculated values, with provenance recorded per cell in the research record.
+- Render USD millions with thousands separators, EPS to two decimals and percentages and multiples to one decimal. Append x to multiples, and enclose negatives in parentheses. Increase precision only where the scale of the issuer requires it.
+- Embed the accepted image and useful alt text in a full report. Place concise definition notes and descriptive clickable source links immediately below it as real text. Provide accessible structured values in the research record. A standalone table request in a text-only chat can be fulfilled with a checked Markdown table using the same headings, row order, units and number formats.
 
 Image production and verification:
 - Generate the financial-summary image programmatically from accepted structured data and display metadata. Use a deterministic table/graphics renderer; do not ask a generative image model to invent, transcribe or lay out financial numbers.
@@ -396,7 +361,7 @@ Actual-agent mode: run research assignments through real tools, with no more tha
 
 One-assistant mode: one assistant performs the six role responsibilities sequentially. Prefer R2 peer/business work, then R3 market inputs, then R1 financial reconciliation when these dependencies apply; R0 owns scope and the final merge. State exactly that in the separate delivery/progress note. Count one assistant and logical role tasks; do not claim six agents, simulated parallel work, independent agent review or invented runtime events. A second pass in the same context can improve the output but remains a self-check.
 
-Limited-capability output: when verified sources, rendering or reproducible execution are unavailable, a clearly labeled provisional evidence note and inline structured excerpt are valid partial work. State which observations came from the user, which calculations were manual, and which sources/artifacts/checks remain unavailable. Do not claim a completed S16FO report, a reviewed image, verified English-source coverage or machine validation. The full-report release checks still govern a complete report; partial delivery does not waive them. Narrow the investment conclusion or leave it unsupported when price or critical evidence is missing.
+For a full report, state which observations came from the user, which calculations were manual, and which sources, images or checks remain unavailable. A provisional evidence note and inline structured excerpt can be delivered as partial work. Apply the full-report release checks to claims of a completed S16FO report. For a standalone financial table, apply section 9 and disclose gaps relevant to that table. Mark unverified figures provisional and preserve supported figures with their source notes.
 
 If the host cannot retain exact resolved task prompts, record that provenance limitation rather than asserting frozen attempts or inventing hashes. Do not dump the entire default contract repeatedly to simulate a durable record. A formal reproducible attempt requires the actual effective task text and inputs to be retained in an available authorized record; otherwise provide only the supported work note and assistant-reported progress. A reference/version label alone is not a hash-verified prompt snapshot.
 
@@ -544,7 +509,7 @@ RELEASE CHECKS
 - The requested report order is preserved in every full report rendering.
 - No process narration or modeling instructions appear in the investor report.
 - Product, geography and customer totals reconcile where additive.
-- Financial summary uses Metric, Unit, three actual years, current TTM and two estimate years when coverage supports them, with the prescribed reference row order.
+- Financial summary follows the reference headers and row order for supported periods. Each numeric FCF reconciles to the same-period CFO less the displayed positive cash Capex.
 - Prior TTM remains in the supporting growth bridge; current-year estimates are not mislabeled as actuals.
 - Isolated n.a./n.m. cells preserve a useful reference-format table; sparse or incompatible coverage moves to aligned panels. No invented forecasts or disguised missing values.
 - TTM and prior TTM end dates are correct.
