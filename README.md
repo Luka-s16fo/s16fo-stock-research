@@ -2,6 +2,8 @@
 
 Research a listed company with six editable role prompts covering financials, the business, the market, numerical review, an investment challenge and a lead analyst's synthesis. The S16FO v3.3 workflow produces an English-language report with USD financials, links to filings, a financial-summary image and a record of the inputs and calculations.
 
+Every full report opens with a selectable seven-column company table. The text legend directly beneath it explains the upside bands, investment tenor and risk levels. The stock chart follows this opening. [Example table and legend](skills/s16fo-stock-research/references/quick-table.md#example-opening)
+
 ## Start in a chat
 
 1. Download the [single-file research guide](https://github.com/Luka-s16fo/s16fo-stock-research/releases/latest/download/s16fo-stock-research.md). It includes the research contract, financial definitions and all six role prompts.

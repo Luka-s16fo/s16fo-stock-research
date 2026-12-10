@@ -9,6 +9,7 @@ SKILL = ROOT / "skills" / PREFIX
 INSTRUCTIONS = (
     "SKILL.md",
     "references/research-contract.md",
+    "references/quick-table.md",
     "references/shared.md",
     *(f"references/roles/R{role}.md" for role in range(6)),
     "references/financial-summary.md",

@@ -25,7 +25,7 @@ Within this research task, the latest explicit user requirements take precedence
 
 In particular, do not restore the legacy template's six-to-eight opening bullets, forward-first valuation, six-month insider window, mandatory placeholder grids, extra institutional-activity section or freshness checklist after the conclusion. The active requirements are:
 
-1. Chart first; then the Quick table; then three to five headline bullets.
+1. Open every full report with the Quick table and its three text legend bullets. Follow with the stock performance chart and three to five headline bullets.
 2. Explain stock behavior using verified event timing; distinguish past price drivers, future risks and future catalysts.
 3. Business description in two or three plain-English paragraphs; explain nonfinancial abbreviations and specialized terms at first use.
 4. Product/service definitions and growth; real operating activity; geography; latest expectations versus actuals and next forecast; major customers where disclosed.
@@ -34,7 +34,7 @@ In particular, do not restore the legacy template's six-to-eight opening bullets
 7. Three calendar months of verified executed insider exchange trades, in USD; exclude options, vesting, transfers, issuer buybacks and unexecuted plans.
 8. A high-quality Financial summary image in the report body using the layout defined in this file: Metric, Unit, three historical actual years, latest available TTM and two forecast years. Put real clickable descriptive source links separately below the image. Use the prescribed row order, date conventions and formatting. Keep prior TTM in the supporting calculation bridge in the research record. Check historical, TTM and forecast anomalies independently; explain only material, otherwise unexplained items.
 9. Named analyst targets and implied upside/downside; include an argument only when its actual source is accessible.
-10. Use a comparable shorter disclosed period when TTM is unavailable and label it accurately. Never deliver an empty table, an entirely unavailable data row or an entirely unavailable data column. The latest financial-table reference permits isolated n.a. cells for unavailable values and n.m. cells for economically non-meaningful ratios within an otherwise useful populated table. Do not use blanks, dashes, vague placeholders or invented zeroes to disguise missing data.
+10. Use a comparable shorter disclosed period when TTM is unavailable and label it accurately. Keep all seven Quick table fields and identify missing evidence in the affected cell. Elsewhere omit empty tables and entirely unavailable data rows or columns. In populated financial tables, use n.a. for isolated unavailable values and n.m. for economically non-meaningful ratios. Do not use blanks, dashes, vague placeholders or invented zeroes to disguise missing data.
 11. Add totals to additive tables. End the report with one paragraph containing the investment decision.
 
 The investor report must not describe the production process. Do not write "as requested", "according to your instructions", "the agent checked", "no table is shown", "these arguments are not invented" or modeling commands. Keep only concise notes that affect interpretation: periods, units, FX, definitions, source limitations, uncertainty and accounting or forecast basis. Keep the audit log, omitted-field explanations that do not affect the thesis, and workflow commentary in the research record or a separate English delivery note.
@@ -80,7 +80,7 @@ Write descriptive source hyperlinks directly inside the sentence or bullet they 
 
 Link the document, announcement, regulator or publisher name that the reader naturally encounters: for example, "The company's [Q3 2026 results](https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1029/2026102901787.pdf) provide reported inputs for the financial summary." This is a formatting example using an existing source, not a request to reuse this issuer for other reports.
 
-For a table, use a short source sentence immediately below it, linking documents used for rows or periods. For an image-based table this note remains real selectable text outside the image, with clickable hyperlinks in every supported rendering. Add a concise row-specific note for a distinct source. Do not rely on a link painted into pixels or add a full URL column to the Financial summary.
+For a table, use a short source sentence immediately below it, linking documents used for rows or periods. For the opening Quick table, link sources in the cells or place the source sentence immediately after the legend. For an image-based table this note remains real selectable text outside the image, with clickable hyperlinks in every supported rendering. Add a concise row-specific note for a distinct source. Do not rely on a link painted into pixels or add a full URL column to the Financial summary.
 
 Never replace these links with naked URLs, "click here", generic "Source" labels, internal IDs such as [S1], or an end-of-report bibliography alone. Do not label a secondary aggregator as an original broker report. Do not label a non-English source as English merely because its anchor is English. Preserve any citations required by the host platform, while retaining the descriptive inline source link.
 
@@ -88,26 +88,23 @@ R1, R2 and R3 must hand off each supported claim or metric group with a verified
 
 REQUIRED REPORT ORDER
 
-1. STOCK PERFORMANCE CHART
+1. QUICK TABLE AND LEGEND
 
-Start with a chart of the selected stock and the selected broad market index rebased to 100 on the same starting date. Prefer 12 months, then 6 months, 3 months or the longest verified common shorter period. Label the actual interval visibly. Do not interpolate missing daily prices into purported observations.
+Immediately after the report title and any security/cutoff line, present the [Quick table and legend](quick-table.md) in every full report. Use the following seven columns in a native text table.
+
+Company | Potential upside | Risk level | Tenor | Founder-led | Closest upcoming investor report date | Thesis
+
+Follow the last row immediately with the three complete text legend bullets for Potential upside, Tenor and Risk. Keep both the table and the legend selectable in chat, documents and exports. Keep all seven columns when evidence is incomplete and state the specific gap in its cell.
+
+Use the template’s rating scales. Identify the valuation basis and any known target horizon for upside. Assess risk from the issuer’s finances, business exposure and valuation. Verify the founder’s current executive role in the listed company. For the next financial report, verify that the event follows the cutoff, give its fiscal period, and identify the date as issuer-confirmed, estimated or unannounced. Align the short thesis with the concluding decision and entry conditions.
+
+2. STOCK PERFORMANCE CHART
+
+Show the selected stock and the selected broad market index rebased to 100 on the same starting date. Prefer 12 months, then 6 months, 3 months or the longest verified common shorter period. Label the actual interval visibly. Do not interpolate missing daily prices into purported observations.
 
 Use matching return definitions. Prefer adjusted prices or total returns when both series permit it. Otherwise use price returns and explicitly state that dividends are excluded. Check splits, bonus issues, rights offerings, dividends and ADR ratios. Do not join different share classes into one series. State local-currency or USD return basis and apply it consistently.
 
 Annotate only a few verified events. An event annotation is not proof of causation. Show benchmark-relative performance over the displayed interval. If chart data are insufficient, state the exact limitation once and use the best supported shorter comparison; do not manufacture a chart.
-
-2. QUICK TABLE
-
-Use the following columns when each is supported:
-Potential upside | Risk level | Tenor | Founder-led | Closest upcoming investor report | Current PEG | Thesis
-
-Potential upside must identify its basis: independently modeled value, named-broker target sample, or provider consensus. Give the percentage and the verified target horizon when available; the report's investment tenor is a separate judgment. Never present analyst target upside as the report's own expected return. If no defensible figure exists, omit the optional column. State a material coverage limitation once in prose; do not use a placeholder.
-
-Risk is analytical judgment based on cash, leverage, business concentration, cyclicality, regulation, execution, liquidity and valuation. A large market capitalization does not automatically mean low risk. Tenor should be an explicit range. Founder-led requires verifying the founder's continuing executive role and specifying whether this concerns the listed group or the acquired core business.
-
-Use the nearest genuinely relevant upcoming financial report. Distinguish a confirmed issuer date from a provider estimate. Never show an expired event as upcoming. Current PEG is optional: include only when the provider, P/E basis, growth measure and horizon are available and compatible. Do not combine a trailing P/E with an unexplained forecast growth rate to manufacture a PEG.
-
-If descriptive upside bands are used, avoid overlapping or missing intervals: negative = downside; 0 to under 7% = Very low; 7 to under 14% = Low; 14 to under 30% = Mid; 30 to under 80% = High; 80% or more = Very high. Bands describe numerical target distance, not probability or investment quality.
 
 3. THREE TO FIVE KEY BULLETS
 
@@ -119,6 +116,8 @@ Use three to five bullets, normally five to cover the following points:
 - The main risk and how it could harm the business or shareholders.
 
 Default valuation checks are current P/E and TTM EV/EBITDA. Use sector-appropriate alternatives when economics or data quality warrant them. Forward figures are supplementary and must name their forecast year and adjusted/reported basis.
+
+In the valuation discussion, include current PEG only when its provider, P/E basis, growth measure and horizon are available and compatible.
 
 Immediately after the bullets, briefly explain what has happened to the stock. Apply the event-attribution protocol below. A large decline can reflect disappointing expectations even when reported revenue is growing rapidly.
 
@@ -261,7 +260,7 @@ UNIVERSAL MISSING-DATA RULE
 
 Use the best genuinely comparable disclosed shorter period: TTM first, then comparable interim or quarter, then annual where that is the only reliable breakdown. Select the period that preserves the metric's meaning. Sequential quarter comparison is allowed and must be labeled; prefer the prior-year quarter for seasonal businesses.
 
-Never show an empty table, an entirely unavailable data row or an entirely unavailable data column. Do not populate missing cells with invented zeroes or blank/dash placeholders. In an otherwise useful populated table, use isolated n.a. for unavailable values and n.m. for a known but economically non-meaningful ratio. Briefly explain material cases. Remove unsupported optional fields or split incompatible/sparse coverage when needed, while retaining useful history. Do not shorten a mandatory insider observation window silently.
+The opening Quick table always retains its seven fields. For other tables, omit empty tables and entirely unavailable data rows or columns. Do not populate missing cells with invented zeroes or blank/dash placeholders. In an otherwise useful populated table, use isolated n.a. for unavailable values and n.m. for a known but economically non-meaningful ratio. Briefly explain material cases. Remove unsupported optional fields or split incompatible/sparse coverage when needed, while retaining useful history. Do not shorten a mandatory insider observation window silently.
 
 ======================================================================
 EVENT-ATTRIBUTION AND CATALYST SELECTION
@@ -503,8 +502,8 @@ RELEASE CHECKS
 - PDF links are clickable; Markdown anchors use the verified destination; research-record source observations retain those destinations; source links below the Financial summary image remain separately clickable.
 - USD monetary tables with one explicit conversion policy.
 - Chart dates, return definition and corporate actions checked.
-- Quick table fields all supported.
-- No empty data tables, entirely unavailable data rows or entirely unavailable data columns; isolated n.a./n.m. cells have the correct meaning.
+- Check the beginning of every full report rendering. The Quick table has all seven column headers in the template order, with supported entries or explicit gaps. Its three complete legend bullets immediately follow. Both are selectable text and precede the chart and highlights.
+- Outside the fixed opening table, omit empty data tables and entirely unavailable rows or columns. Check the meaning of each n.a. and n.m. cell.
 - Three to five headline bullets.
 - The requested report order is preserved in every full report rendering.
 - No process narration or modeling instructions appear in the investor report.
@@ -554,6 +553,6 @@ Apply these checks to the selected issuer. They are general research controls, n
 
 10. English files do not satisfy an English report requirement when a separate chat version is written in another language. The final chat response is part of the deliverable and must be reviewed before sending.
 
-11. The latest table reference defines the visual layout and metric hierarchy and allows isolated n.a./n.m. cells with precise meanings. It does not supply company data or authorize empty entire rows/columns. Recalculate a value when its inputs are available rather than copying a missing marker from the reference.
+11. The Financial summary template defines the visual layout and metric hierarchy and allows isolated n.a./n.m. cells with precise meanings. Its sample data are illustrative. Omit entirely unsupported financial rows or columns and recalculate values from available issuer inputs.
 
 12. Every substantive source should be usable at the point of reading through a descriptive inline hyperlink. The detailed source ledger belongs in the research record.
