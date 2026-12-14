@@ -1,12 +1,19 @@
 ## Financial summary
 
-Use one compact table for the financial summary. Build the image, accessible text and research record from the same unrounded values. Place the issuer name and cutoff in the caption and the definition notes and clickable sources below the table. For a standalone request, return the table with those notes. A text-only chat can deliver it as a Markdown table with the same columns, row order, units and precision. Mark figures provisional when their evidence or calculation is incomplete.
+Use **one grid on one full-width PNG** for all historical, TTM and forecast columns. Keep them together in every export, including when forecast coverage is sparse. Build the image, accessible text and research record from the same unrounded values. Place the issuer name and cutoff in the caption and the definition notes and clickable sources below the table. For a standalone request, return the table with those notes. In text-only chat, use one Markdown table with the same columns, row order, units and precision. Mark figures provisional when their evidence or calculation is incomplete.
 
 ### Columns and dates
 
 Use the [rendered synthetic example](../assets/synthetic-financial-summary.png) to check the layout. Source every figure for the selected issuer and cutoff independently.
 
 Start with **Metric** and **Unit**, then **FY-3A**, **FY-2A**, **FY-1A**, **TTM**, **FY+1E** and **FY+2E**. For each period, put the issuer’s period-end month and four-digit year on a second header line, for example `FY-1A` above `Mar 2026`. In plain text, the date can follow the tag in the same cell. Roll the dates with the issuer’s fiscal calendar and the cutoff. FY-1A is the latest fully reported fiscal year. FY+1E is the first fiscal year still under estimate. TTM ends on the most recent verified trailing-period date. Retain the preceding annual and TTM periods in the calculation record for growth.
+
+### Annual forecast sources
+
+1. Establish actuals and TTM from issuer filings. For FY+1E and the following fiscal year FY+2E, first check the issuer on **MarketScreener → Financials → Analysts' Forecasts → Annual**. Start with the projected income statement and check annual balance sheet and cash flow estimates where available. Use a dated export if supplied. Quarterly surprises, price targets and company guidance do not establish annual consensus.
+2. Verify issuer, fiscal year-end, currency, units, consolidation scope and metric definitions. Use only forecasts available by the research cutoff. For a historical cutoff, require a contemporaneous snapshot. Reconcile adjusted and reported definitions before combining them. For example, check whether consensus EBITDA is comparable with the issuer's adjusted EBITDA. Calculate growth and multiples from the accepted inputs using this template.
+3. If MarketScreener is inaccessible or lacks a comparable value, check another verifiable analyst consensus for the affected cells. Record the provider, observation date, source and basis per figure. Link the sources actually used below the table, identify fallback coverage and explain material gaps. If a forecast cannot be verified, keep the cell as `n.a.`. Discuss material management guidance in a brief text note only. Never fill consensus gaps with management scenarios or render a second forecast table.
+4. Keep even a revenue-only estimate year to the right of TTM. Omit a forecast year only when no underlying financial estimate is supported and explain why below the table. Repeating today's market cap alone does not support a forecast year. Preserve the correct fiscal tags and dates for remaining years.
 
 ### Rows in display order
 

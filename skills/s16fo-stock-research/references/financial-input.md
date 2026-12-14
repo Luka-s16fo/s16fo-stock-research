@@ -2,7 +2,9 @@
 
 Use the packaged renderer after accepting the financial observations and calculations. It reads local JSON and makes no network requests. It checks schema, units, source references and supported arithmetic; it does not establish that a cited document is genuine or that a number was extracted correctly. Those checks remain part of R1 and R4.
 
-From this skill's directory:
+Before rendering, follow the [annual forecast sourcing rules](financial-summary.md). Collect MarketScreener consensus or a verified fallback alongside issuer actuals and TTM. Supply **one JSON document** with all those periods in `periods` and their values in the same rows. Pass only the two target fiscal years as estimates. Keep a partially covered year, using `null` for unsupported cells. Render the complete grid in one call. Leave guidance scenarios outside the input.
+
+Run these commands from the skill directory.
 
 ```sh
 python -m pip install -r requirements.txt
@@ -24,6 +26,6 @@ For the `FCF / EBITDA` row, use `positive_ratio` with the IDs of the displayed s
 
 Allowed arithmetic operations are `sum`, `subtract`, `absolute`, `divide`, `positive_ratio`, `growth` and `multiply`. There is no expression evaluation. The `Calculated EBITDA` label requires a same-period EBIT-plus-D&A bridge. Missing source IDs, inconsistent calculations, unknown periods and incompatible units fail validation.
 
-The renderer chooses the supported recent actual/TTM/estimate columns and retains omissions in the normalized record. It produces a PNG at 2800 pixels wide by default; `--width` accepts 1200–6000. Readable period labels and accounting definitions take priority over a rigid six-column grid.
+The renderer chooses the supported recent actual/TTM/estimate columns and retains omissions in the normalized record. It produces a PNG at 2800 pixels wide by default. The `--width` option accepts 1200–6000. Embed the single image at the full available content width, preserving its aspect ratio. Check every supported year appears and is legible at normal viewing size.
 
 Inspect the PNG against the normalized record, embed it in the report, then put descriptive clickable source links in real text below the image. Provide the full research record as a separate artifact. The financial record generated here supplements that larger record; it does not contain agent attempts or the complete investment report.

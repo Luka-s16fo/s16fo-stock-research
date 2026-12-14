@@ -39,7 +39,9 @@ Edit the [shared instructions](skills/s16fo-stock-research/references/shared.md)
 
 ## Render the financial summary
 
-The standard table shows three completed fiscal years, TTM and two forecast years when supported. It groups profit, margins and growth above cash flow and valuation. **FCF = CFO − CapEx** in every period. CapEx is cash spent and appears as a positive amount. The example below uses synthetic December-year-end financials. Adjusted net debt includes leases and deducts unrestricted cash.
+The Financial summary shows three reported fiscal years, TTM and two forecast years side by side in **one full-width PNG**. Text-only chats use one Markdown table. The analyst checks issuer filings for actuals and TTM and uses **MarketScreener annual analyst consensus** first for FY+1E and FY+2E. If coverage is incomplete, the analyst identifies any other comparable consensus used and marks remaining gaps `n.a.`. Even a revenue-only forecast stays in the same table. Material differences from management guidance appear in a text note.
+
+**FCF = CFO − CapEx** in every period. CapEx is cash spent and appears as a positive amount. The example below uses synthetic December-year-end financials. Adjusted net debt includes leases and deducts unrestricted cash.
 
 ![Financial summary for an illustrative issuer, with three actual years, TTM and two estimate years](skills/s16fo-stock-research/assets/synthetic-financial-summary.png)
 

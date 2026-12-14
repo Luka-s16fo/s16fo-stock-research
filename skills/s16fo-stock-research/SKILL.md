@@ -7,6 +7,8 @@ description: Research listed companies with the S16FO workflow. Use for equity r
 
 Use the S16FO v3.3 workflow for company-level equity research. Follow the user's choice of security, research scope and authorized actions.
 
+For every **Financial summary**, use issuer disclosures for history and TTM. Check MarketScreener's annual analyst forecasts first for FY+1E and FY+2E. Put all supported periods side by side in **one table on one full-width PNG**, or one Markdown table in text-only chat. Keep sparse forecasts in the same grid. Use `n.a.` for missing values and discuss management guidance only in a note below the grid. Follow the [financial summary template](references/financial-summary.md) for forecast sources and calculations.
+
 ## Load only the relevant guidance
 
 - **Financial table only:** for a request such as “Show the financial table for this company,” use the [financial summary template](references/financial-summary.md). Establish the issuer, fiscal calendar and cutoff, verify the inputs and formulas, then return the table and its definition and source notes. Use a PNG if rendering is available or a Markdown table in a text-only chat. This completes a table-only request when the data and checks support it. Apply the full-report stages below when the user asks for a report.
@@ -37,7 +39,7 @@ R0 owns one coherent report; R1 owns one canonical financial calculation record.
 
 Write investment content, prompts, labels, filenames and delivery summaries in English; display money in USD with the conversion method/date. Technical coordination may follow the user's language. Use descriptive clickable links to verified English-language evidence at each material claim or immediately below the supported table/image. Distinguish facts, management statements, external forecasts, calculations and judgment.
 
-Deliver the report with a **high-quality financial-summary image**, a stock/benchmark chart when supported, and a machine-checkable research record containing inputs, formulas, provenance and review outcomes. Follow the [financial summary template](references/financial-summary.md) for column dates, row order, units and styling. Calculate **FCF = CFO − CapEx** using signed operating cash flow and the displayed positive cash outlay for the same period. Keep real clickable source notes separately below the image. Render financial numbers deterministically from accepted data. Do not author Excel/workbooks or use a hidden spreadsheet intermediate.
+Deliver the report with the Financial summary, a stock/benchmark chart when supported, and a machine-checkable research record containing inputs, formulas, provenance and review outcomes. Calculate **FCF = CFO − CapEx** using signed operating cash flow and the displayed positive cash outlay for the same period. Keep real clickable source notes separately below the image. Render financial numbers deterministically from accepted data. Do not author Excel/workbooks or use a hidden spreadsheet intermediate.
 
 Freeze the actual report, data and image versions before review. Return material findings to their authors and recheck affected dependencies. A review pass covers its frozen target only; changing data, text or image bytes invalidates affected passes. Inspect the rendered deliverables and exact final delivery message before release. In one-assistant mode, call these self-checks and retain the independence limitation.
 

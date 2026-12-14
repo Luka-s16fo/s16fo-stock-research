@@ -229,6 +229,37 @@ class FinancialSummaryTests(unittest.TestCase):
             with self.subTest(url=url), self.assertRaises(ValueError):
                 renderer.public_url(url)
 
+    def test_sparse_forecasts_share_one_png_with_actuals_and_ttm(self):
+        from PIL import Image
+
+        # Only revenue and its growth are supported for the next two fiscal years.
+        forecasts = ("2026E", "2027E")
+        for row in self.data["rows"]:
+            if row["metric"] in {"Revenue", "Revenue YoY"}:
+                continue
+            for key in forecasts:
+                row["values"][key] = None
+                row["provenance"].pop(key, None)
+        self.data["observations"] = [
+            item for item in self.data["observations"] if item["period"] not in forecasts
+        ]
+        record = renderer.prepare(self.data)
+        values = {row["metric"]: row["values"] for row in record["rows"]}
+        for key in forecasts:
+            self.assertEqual(values["Revenue"][key], self.row("Revenue")["values"][key])
+            self.assertEqual(values["Free cash flow"][key], "n.a.")
+        self.assertEqual(values["Free cash flow"]["TTM"], 150)
+
+        with tempfile.TemporaryDirectory(prefix="sparse-forecast-") as directory:
+            output = Path(directory) / "summary.png"
+            renderer.render(record, output, width=1200)
+            self.assertEqual(list(Path(directory).glob("*.png")), [output])
+            with Image.open(output) as image:
+                labels = json.loads(image.info["Description"])
+                self.assertEqual(labels["periods"], [p["label"] for p in self.data["periods"]])
+                self.assertEqual(len(labels["display_metrics"]), 25)
+                self.assertIn("FCF", labels["display_metrics"])
+
     def test_actual_cli_png_dimensions_labels_and_audit(self):
         from PIL import Image
         with tempfile.TemporaryDirectory(prefix="stock-research-render-") as directory:
