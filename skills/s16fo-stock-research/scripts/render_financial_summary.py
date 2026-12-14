@@ -140,7 +140,12 @@ def prepare(document):
         require(isinstance(source, dict), "Each source must be an object")
         key = clean_text(source.get("id"), "source id", 120)
         require(key not in source_catalog, f"Duplicate source id: {key}")
-        source_catalog[key] = {"id": key, "label": clean_text(source.get("label"), "source label", 240), "url": public_url(source.get("url"))}
+        label = clean_text(source.get("label"), "source label", 240)
+        if source.get("kind") == "attachment":
+            require("url" not in source, "Use a public source entry for URLs")
+            source_catalog[key] = {"id": key, "label": label, "kind": "attachment"}
+        else:
+            source_catalog[key] = {"id": key, "label": label, "url": public_url(source.get("url"))}
 
     periods = document.get("periods")
     require(isinstance(periods, list) and 0 < len(periods) <= 30, "periods must contain 1–30 objects")
@@ -313,9 +318,19 @@ def prepare(document):
 
     for identifier in displayed_ids:
         linked(identifier)
+
+    revenue_growth = by_metric.get("Revenue YoY", {}).get("values", {})
+    review_periods = []
+    for period in actuals + ttms:
+        rate = revenue_growth.get(period["key"])
+        # 140 / 100 - 1 falls just below 0.40 in floating-point arithmetic.
+        if number(rate) and (rate >= 0.40 or math.isclose(rate, 0.40, rel_tol=1e-15)):
+            review_periods.append(period["key"])
+
     return {
         "title": title, "subtitle": subtitle, "currency": "USD", "money_unit": "USDm",
         "periods": selected, "rows": selected_rows, "notes": notes,
+        "revenue_growth_review_periods": review_periods,
         "sources": list(source_catalog.values()),
         "displayed_source_ids": [key for key in source_catalog if key in linked_sources],
         "observations": observations,
@@ -428,7 +443,7 @@ def render(record, output_path, width=2800):
     details = {
         "metrics": [row["label"] for row in rows], "periods": [period["label"] for period in periods],
         "display_metrics": display_metrics, "display_periods": display_periods,
-        "subtitle": record["subtitle"], "notes": record["notes"],
+        "subtitle": record["subtitle"],
     }
     output_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(output_path, dpi=dpi, facecolor="white",

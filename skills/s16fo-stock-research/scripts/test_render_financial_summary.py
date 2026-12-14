@@ -40,6 +40,31 @@ class FinancialSummaryTests(unittest.TestCase):
         self.assertEqual(renderer.format_value(-0.095, "%"), "(9.5%)")
         self.assertEqual(renderer.format_value(0, "USDm"), "0")
 
+    def test_revenue_growth_review_uses_unrounded_actuals_and_ttm(self):
+        sales, growth = self.row("Revenue"), self.row("Revenue YoY")
+        self.data["rows"] = [sales, growth]
+        sales["values"].update({"2024A": 1400, "2025A": 1959.44, "TTM": 1950, "2026E": 3000})
+        growth["values"].update({
+            "2024A": 1400 / 1000 - 1, "2025A": 1959.44 / 1400 - 1, "TTM": 1950 / 1300 - 1,
+            "2026E": 3000 / 1959.44 - 1, "2027E": 1600 / 3000 - 1,
+        })
+        self.assertEqual(renderer.format_value(growth["values"]["2025A"], "%"), "40.0%")
+        record = renderer.prepare(self.data)
+        self.assertEqual(record["revenue_growth_review_periods"], ["2024A", "TTM"])
+
+    def test_revenue_growth_review_excludes_omitted_and_unusable_periods(self):
+        self.data["periods"].append({"key": "2022A", "label": "2022A", "kind": "actual", "year": 2022})
+        growth = self.row("Revenue YoY")
+        growth["values"] = {"2022A": 0.8, "2023A": None, "2024A": "n.m.", "2025A": -0.75}
+        growth["provenance"] = {
+            key: {"id": "growth-" + key, "kind": "sourced", "source_id": "example-disclosure"}
+            for key in ("2022A", "2024A", "2025A")
+        }
+        growth["provenance"]["2024A"]["reason"] = "Zero base"
+        record = renderer.prepare(self.data)
+        self.assertIn("2022A", record["omitted_periods"])
+        self.assertEqual(record["revenue_growth_review_periods"], [])
+
     def test_wrong_units_and_wrong_arithmetic_rejected(self):
         self.row("Revenue")["unit"] = "USD"
         with self.assertRaisesRegex(ValueError, "unit must"):
@@ -224,6 +249,19 @@ class FinancialSummaryTests(unittest.TestCase):
         self.assertIn("Diluted EPS", record["omitted_metrics"])
         self.assertIn("2028E", record["omitted_periods"])
 
+    def test_source_without_url_requires_explicit_attachment(self):
+        source = self.data["sources"][0]
+        del source["url"]
+        with self.assertRaises(ValueError):
+            renderer.prepare(self.data)
+        source["kind"] = "attachment"
+        record = renderer.prepare(self.data)
+        self.assertIn(source, record["sources"])
+        self.assertIn(source["id"], record["displayed_source_ids"])
+        source["url"] = "file:///private/report.pdf"
+        with self.assertRaises(ValueError):
+            renderer.prepare(self.data)
+
     def test_no_private_or_credential_source_links(self):
         for url in ("http://127.0.0.1/a", "https://localhost/a", "https://example.com/a?api_key=secret", "https://user:pass@example.com/a"):
             with self.subTest(url=url), self.assertRaises(ValueError):
@@ -266,6 +304,7 @@ class FinancialSummaryTests(unittest.TestCase):
             output, audit = Path(directory) / "example.png", Path(directory) / "audit.json"
             result = subprocess.run([sys.executable, str(MODULE_PATH), str(EXAMPLE), str(output), "--record", str(audit)], capture_output=True, text=True, check=True)
             summary = json.loads(result.stdout)
+            self.assertNotIn("notes", summary)
             with Image.open(output) as image:
                 self.assertEqual(image.size, (summary["width"], summary["height"]))
                 self.assertEqual(image.width, 2800)
@@ -273,6 +312,7 @@ class FinancialSummaryTests(unittest.TestCase):
                 self.assertEqual(image.mode, "RGBA")
                 self.assertEqual(image.getpixel((0, 0)), (255, 255, 255, 255))
                 labels = json.loads(image.info["Description"])
+                self.assertNotIn("notes", labels)
                 self.assertEqual(len(labels["metrics"]), 25)
                 self.assertIn("Gross Profit", labels["display_metrics"])
                 self.assertIn("FCF", labels["display_metrics"])
@@ -287,6 +327,7 @@ class FinancialSummaryTests(unittest.TestCase):
                 self.assertIn((71, 109, 139), rgb) # estimates
                 self.assertIn((240, 243, 245), rgb) # principal row bands
             record = json.loads(audit.read_text(encoding="utf-8"))
+            self.assertEqual(record["notes"], self.data["notes"])
             self.assertEqual(len(record["sources"]), 2)
             self.assertIn("formula", record["observations"]["net-margin:2024A"]["provenance"])
             eps = next(row for row in record["rows"] if row["metric"] == "Diluted EPS")

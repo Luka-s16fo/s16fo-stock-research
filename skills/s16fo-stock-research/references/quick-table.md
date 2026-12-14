@@ -1,6 +1,6 @@
 # Opening Quick table and legend
 
-Make this the first content block of every full company report after its title and optional as-of line. Use a native Markdown, HTML or document table with selectable text, including in PDF exports. Keep the seven columns in the order shown. Follow the table immediately with the three legend bullets in full, even when some ratings are unavailable. Put source notes after the legend, then the stock chart and highlights.
+Make this the first content block of every full company report after its title and optional as-of line. Use a native Markdown, HTML or document table with selectable text, including in any explicitly requested PDF. Keep the seven columns in the order shown. Follow the table immediately with the three legend bullets in full, even when some ratings are unavailable. Put any source links after the legend, then the stock chart and highlights.
 
 ## Example opening
 

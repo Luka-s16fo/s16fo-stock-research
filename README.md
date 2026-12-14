@@ -2,7 +2,7 @@
 
 Research a listed company with six editable role prompts covering financials, the business, the market, numerical review, an investment challenge and a lead analyst's synthesis. The S16FO v3.3 workflow produces an English-language report with USD financials, links to filings, a financial-summary image and a record of the inputs and calculations.
 
-Every full report opens with a selectable seven-column company table. The text legend directly beneath it explains the upside bands, investment tenor and risk levels. The stock chart follows this opening. [Example table and legend](skills/s16fo-stock-research/references/quick-table.md#example-opening)
+Reports appear in chat by default. Request a PDF explicitly if you want one. Every full report opens with a selectable seven-column company table. The text legend directly beneath it explains the upside bands, investment tenor and risk levels. The stock chart follows this opening. [Example table and legend](skills/s16fo-stock-research/references/quick-table.md#example-opening)
 
 ## Start in a chat
 
@@ -39,7 +39,9 @@ Edit the [shared instructions](skills/s16fo-stock-research/references/shared.md)
 
 ## Render the financial summary
 
-The Financial summary shows three reported fiscal years, TTM and two forecast years side by side in **one full-width PNG**. Text-only chats use one Markdown table. The analyst checks issuer filings for actuals and TTM and uses **MarketScreener annual analyst consensus** first for FY+1E and FY+2E. If coverage is incomplete, the analyst identifies any other comparable consensus used and marks remaining gaps `n.a.`. Even a revenue-only forecast stays in the same table. Material differences from management guidance appear in a text note.
+The Financial summary shows three reported fiscal years, TTM and two forecast years side by side in **one full-width PNG**. Text-only chats use one Markdown table. The analyst checks issuer filings for actuals and TTM and uses **MarketScreener annual analyst consensus** first for FY+1E and FY+2E. If coverage is incomplete, the analyst identifies any other comparable consensus used and marks remaining gaps `n.a.`. Even a revenue-only forecast stays in the same table.
+
+One short line of links follows the table. The separate research record holds definitions, formulas and source details. When actual consolidated revenue grows **40% or more year over year**, the report briefly explains the main driver or flags an unknown cause. The check uses unrounded growth and excludes forecasts.
 
 **FCF = CFO − CapEx** in every period. CapEx is cash spent and appears as a positive amount. The example below uses synthetic December-year-end financials. Adjusted net debt includes leases and deducts unrestricted cash.
 
