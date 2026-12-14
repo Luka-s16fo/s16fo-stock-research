@@ -4,6 +4,8 @@ Research a listed company with six editable role prompts covering financials, th
 
 Reports appear in chat by default. Request a PDF explicitly if you want one. Every full report opens with a selectable seven-column company table. The text legend directly beneath it explains the upside bands, investment tenor and risk levels. The stock chart follows this opening. [Example table and legend](skills/s16fo-stock-research/references/quick-table.md#example-opening)
 
+Reports and progress updates show times in **CET (UTC+01:00 year-round)**. Exchange session dates and fiscal period ends retain their original dates.
+
 ## Start in a chat
 
 1. Download the [single-file research guide](https://github.com/Luka-s16fo/s16fo-stock-research/releases/latest/download/s16fo-stock-research.md). It includes the research contract, financial definitions and all six role prompts.

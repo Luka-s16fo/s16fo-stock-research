@@ -17,6 +17,10 @@ BINDING OUTPUT CONTRACT
 
 Deliver the report in chat by default, including the Financial summary PNG. Generate a PDF only when the user explicitly requests a PDF. This also applies to drafts, intermediate conversions, previews and quality checks. Reading existing source PDFs is allowed.
 
+Display all times in **CET, fixed at UTC+01:00 year-round**, including cutoffs, announcements, charts, chat, progress updates and exports. Use the 24-hour form `HH:mm CET`. Apply the source offset in effect at that instant and adjust the calendar date across midnight. For example, 00:30 at UTC+03:00 on 1 July becomes 22:30 CET on 30 June. Keep the display offset fixed in summer. Preserve the original timestamp and zone in the evidence record and use ISO 8601 with `+01:00` for normalized timestamps.
+
+Keep dates without times as supplied. Omit unverified clock times. Determine trading sessions using the exchange calendar and actual instant. Retain the exchange's session and trade dates and the issuer's fiscal dates.
+
 English is mandatory for this master prompt, its revisions, all agent instructions and every presentation of investment-report content. This includes the complete final chat response, full chat reports, executive summaries, previews, excerpts, conclusions, PDF and Markdown files, research-record text, tables, chart labels, captions, filenames, source labels and link descriptions. An English attachment does not make a non-English chat summary compliant.
 
 Any text describing or evaluating a company, its stock, business, financial results, valuation, catalysts, risks or investment decision is report content, regardless of whether it is called a summary, explanation or preview. Write it in English. For report-delivery and master-prompt revision turns, write the entire final response in English. The language of the user's request is not an instruction to change the deliverable language. Change this requirement only when the user explicitly changes it.
@@ -52,8 +56,8 @@ This file is a portable research specification, not an installed plugin or execu
 To run:
 Company: [legal name]
 Security: [ticker, exchange, share class]
-Research cutoff: [date, time and time zone; default current]
-Price basis: latest completed local trading session
+Research cutoff: [date and HH:mm CET, default current instant in CET. Interpret a user cutoff time without a zone as CET.]
+Price basis: latest completed session on the exchange calendar at the cutoff
 Investment horizon: [default 12-24 months]
 Benchmark: [appropriate broad market index; identify it]
 Files and special questions: [provided material and questions]
@@ -282,7 +286,7 @@ A. Identify candidate moves:
 Review major benchmark-relative drawdowns, rebounds and trend changes. Check corporate actions and price-data quality before attributing an event. A five-percentage-point abnormal day can be a research trigger, not a universal significance threshold.
 
 B. Build a timed event record:
-Event first-public timestamp and time zone; relevant market session; company and peer/index returns; evidence; plausible economic mechanism; alternative explanations.
+Record the first public timestamp in CET when verified, the corresponding exchange session, company and peer/index returns, evidence, plausible economic mechanism and alternative explanations.
 
 C. Classify:
 Documented linkage: contemporaneous reliable reporting explicitly links the move to the event and timing is compatible.
@@ -332,7 +336,7 @@ RUN PACKET AND PROMPT VERSIONS
 
 Freeze a Run Packet before each assigned task:
 - Issuer legal name, ticker, exchange, share class and issuer fiscal calendar.
-- Research cutoff/time zone, frozen completed-session price date and benchmark/return basis.
+- Research cutoff in CET, frozen exchange-session price date and benchmark/return basis.
 - Reporting currency, USD presentation method, exchange-rate inputs and observation dates.
 - Investment horizon, active user requirements, special questions and approved deviations.
 - Available tool capabilities and execution mode: actual agents or one assistant performing role passes.
@@ -507,6 +511,7 @@ RELEASE CHECKS
 - No later Russian-language user message has silently changed the deliverable language.
 - Active user requirements override conflicting legacy template defaults.
 - Latest completed market observations are frozen and dates stated.
+- Verify all displayed times use fixed CET, including summer dates, and check any date rollover without changing exchange session dates.
 - English report text and English-language destinations for every reader-facing source link.
 - Descriptive hyperlinks appear inside the relevant sentences/bullets or compact table notes; internal source IDs and a bibliography alone are insufficient.
 - Verify link destinations in chat and any requested exports against the research record. Check PDF hyperlinks only for an explicitly requested PDF.

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pluginVersion": "1.4.0",
+  "pluginVersion": "1.4.1",
   "researchStandard": "v3.3",
   "sha256": {
     ".agents/plugins/marketplace.json": "55410aea2d68a72b07374cd8dffbfa9ecf534bc6f85a8d3cfa4263bfbe44b6ff",
@@ -8,8 +8,8 @@
     ".github/workflows/validate.yml": "9b9fe03efaec5c2f2f9266164f7988a36b68167cabe2c4e34cea941e3f555161",
     ".gitignore": "e686c58dd3d4a1674d67084221870a068e5d67da27cef2b0b84a1fd5a393f643",
     "assets/icon.svg": "0c02108371069882dd416e2e2f14cc5f2eb231b2d864479d78018cae95b9246b",
-    "plugin.json": "b4f45147403ce9aa6f7990941b287db34d3b25b9fb7d8495d9ae2edf9296cadb",
-    "README.md": "637606540ac1fda780f3765adb9e42228fe5e5ff6254fda3baaa5a57e62b7066",
+    "plugin.json": "3ba3eed9ada270066bac42b34c611d2d759e8960df2da645770b3b5e411f5fbb",
+    "README.md": "901cdb15ef922c06ef2c2da3f095ce73ad4a6d53187a72d3144d7cae2679155e",
     "scripts/build_chatgpt_archive.py": "f348eb1bb7797389e3ee8c494c05c8a24a5e65b615a73435369f6bd4bfd812af",
     "scripts/build_portable.py": "4639feafd051d1f8656599ac30228fbcc587a88bd14a4f5fa669db16e37b82c9",
     "scripts/skill_package.py": "abe6af0d0bed711b03b194b7f32a65a2f4039653a4e21d39952249503a4b7d55",
@@ -19,18 +19,18 @@
     "skills/s16fo-stock-research/assets/synthetic-financial-summary.png": "e17aae7828f0d998cee5b989b6e717e8f4cb0afcacf1272399097308cce22b58",
     "skills/s16fo-stock-research/references/financial-input.md": "47e1f19c9c0a0d44351999bb161560f6a83a450aada250ca35e54836e5266934",
     "skills/s16fo-stock-research/references/financial-summary.md": "66d00ef2c95b158827c200940a07be4a1a6ad701b0ac7082a350eb0aab8e32e3",
-    "skills/s16fo-stock-research/references/quick-table.md": "6a688d8abb3895cbf95b87941a1de1d7df64910cb2043463e601694ccd0bdae4",
-    "skills/s16fo-stock-research/references/research-contract.md": "39f417c793e226a65a268aa132106778ca48d3c10bf3f5eb8bbf47a110327430",
+    "skills/s16fo-stock-research/references/quick-table.md": "84fe3e1206c5c35a7c5ffe0a733a4cdb050e1a3eff1cbf44a469fa1decc178d8",
+    "skills/s16fo-stock-research/references/research-contract.md": "814456565bc4079a0a80906aef9f74e3db8ffcc42ed6447e624e70a4dc89c32f",
     "skills/s16fo-stock-research/references/roles/R0.md": "fc0e9f351aff7ab3766a91be8fc069b838a87b4a4ed8c463235c9eb7bbbbe8d5",
     "skills/s16fo-stock-research/references/roles/R1.md": "3540a11559e0275719dca8a5fffd9091014d0d550977ac764796219d5f12e2e8",
     "skills/s16fo-stock-research/references/roles/R2.md": "90958d0d6680e8b06577e16e998943727dc84e957d32018d309ed53623692700",
-    "skills/s16fo-stock-research/references/roles/R3.md": "c4b380e0014bceaa77f73f0a17c62101ed9e6194328c519099cc5e980bb76222",
+    "skills/s16fo-stock-research/references/roles/R3.md": "15e056f8019204bb7f41c6edf293f2da1dbaa0503dce8b06f054c85094fb0058",
     "skills/s16fo-stock-research/references/roles/R4.md": "f8611fc045b38699f521483c3de7ee42adc39c95917692ba9df86125aac4504e",
     "skills/s16fo-stock-research/references/roles/R5.md": "bc61799916423f768f6d0b194a25facbdc7ec85ca550138f5ff9037e29c2a5f3",
-    "skills/s16fo-stock-research/references/shared.md": "bf1a285b52ea170eff97367b1bab615d95b0957a9ff2d0fbf0eb0a2044869d6a",
+    "skills/s16fo-stock-research/references/shared.md": "aa36fa9cc0265b4395c1fa53ce3c52a0beca762a5d842eff88d63b2acbbd3d96",
     "skills/s16fo-stock-research/requirements.txt": "264e39cca468f9bbb603eb6eb97998093488ffdba8861fab95027893fe073532",
     "skills/s16fo-stock-research/scripts/render_financial_summary.py": "7fad32ccd28eddc552c51fa91542d0eba6d7072ae567523c24a8b796e5f90823",
     "skills/s16fo-stock-research/scripts/test_render_financial_summary.py": "146bab5e836e22f36ed5f870f37f057e43f4546411c0200212937b05c9237ef8",
-    "skills/s16fo-stock-research/SKILL.md": "b49648b3758d35d0c4c00068e2c109d45b0e40a9bb509498b243b6e8f60ed997"
+    "skills/s16fo-stock-research/SKILL.md": "b5725d7f557869fcac415a47b823429eaca88c8c71c2777a354cdd8590e02d18"
   }
 }
